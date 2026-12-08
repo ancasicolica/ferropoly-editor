@@ -1,5 +1,8 @@
 # Changelog Ferropoly Editor
 
+## v4.5.1 8.12.26
+* Potentieller Angriff auf Login-Route unterbunden
+
 ## v4.5.0 19.11.26
 * Templates: Templates von Spielen können gespeichert und wieder geladen werden
 * Info Text wird neu bei Login-Screen angezeigt
