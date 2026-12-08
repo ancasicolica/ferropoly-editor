@@ -102,7 +102,14 @@ module.exports = {
 
     // Filter for get, redirect to login page if not logged out
     app.get('*name', function (req, res, next) {
-      let uri = new URL(req.protocol + '://' + req.get('host') + req.originalUrl).pathname;
+      let uri;
+      try {
+        const host = req.get('host') || 'localhost';
+        uri = new URL(req.originalUrl, `${req.protocol}://${host}`).pathname;
+      } catch {
+        // Invalid URL / manipulated Request ->  return status 400
+        return res.status(400).send('Bad Request');
+      }
 
       if (_.startsWith(uri, '/signup')) {
         logger.info('Signup !');
