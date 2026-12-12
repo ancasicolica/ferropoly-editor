@@ -341,7 +341,7 @@ async function deleteGameplay(gpOptions, callback) {
     await gameLog.deleteAllEntries(gpOptions.gameId);
     await rules.deleteRules(gpOptions.gameId);
     await challenges.deleteAllChallenges(gpOptions.gameId);
-    await challengeContribution.deleteAllContributions(gameId);
+    await challengeContribution.deleteAllContributions(gpOptions.gameId);
     logger.info('cleaning task finished');
     if (gpOptions.doNotNotifyMain) {
       logger.info('Notifying main is disabled (no cache update)');
