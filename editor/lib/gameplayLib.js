@@ -13,6 +13,7 @@ const teamAccountTransaction     = require('../../common/models/accounting/teamA
 const propertyAccountTransaction = require('../../common/models/accounting/propertyTransaction');
 const chancelleryTransaction     = require('../../common/models/accounting/chancelleryTransaction');
 const challenges                 = require('../../common/models/challengeModel');
+const challengeContribution      = require('../../common/models/challengeContributionModel');
 const getChallenger              = require('../../common/lib/Challenger');
 const teams                      = require('../../common/models/teamModel');
 const gameLog                    = require('../../common/models/gameLogModel');
@@ -340,6 +341,7 @@ async function deleteGameplay(gpOptions, callback) {
     await gameLog.deleteAllEntries(gpOptions.gameId);
     await rules.deleteRules(gpOptions.gameId);
     await challenges.deleteAllChallenges(gpOptions.gameId);
+    await challengeContribution.deleteAllContributions(gameId);
     logger.info('cleaning task finished');
     if (gpOptions.doNotNotifyMain) {
       logger.info('Notifying main is disabled (no cache update)');
@@ -579,12 +581,12 @@ async function createChallenges(finalizedGp, gameId) {
     if (templates.length === 0) {
       templates = _.shuffle(challengeTemplates);
     }
-    const template = templates.pop();
+    const template    = templates.pop();
     const fixedReward = (i + 1) % 4 === 0;
-    const minReward = _.random(1, fixedReward ? 10 : 9) * 10000;
-    const saved = await getChallenger().updateChallenge(gameId, {
+    const minReward   = _.random(1, fixedReward ? 10 : 9) * 10000;
+    const saved       = await getChallenger().updateChallenge(gameId, {
       ...template,
-      reward: {
+      reward:   {
         min: minReward,
         max: fixedReward ? minReward : _.random(minReward / 10000 + 1, 10) * 10000
       },
