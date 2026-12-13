@@ -72,9 +72,21 @@ async function save(pic) {
  * @param id
  * @returns {Promise<void>}
  */
-async function findPicById(id,) {
+async function findPicById(id) {
   return await Model
     .findOne({_id: id})
+    .exec();
+}
+
+/**
+ * Finds an entry by its challenge
+ * @param gameId
+ * @param challengeId
+ * @returns
+ */
+async function findPicByChallengeId(gameId, challengeId) {
+  return await Model
+    .find({gameId: gameId, challengeId: challengeId})
     .exec();
 }
 
@@ -122,5 +134,6 @@ module.exports = {
   findPicsByFilter,
   save,
   assignProperty,
-  setHiddenStatus
+  setHiddenStatus,
+  findPicByChallengeId
 }

@@ -1,10 +1,12 @@
 const assert = require('node:assert/strict');
 const mongoose = require('mongoose');
-const {getContributions} = require('../../common/models/challengeContributionModel');
+const {addContribution, getContributions} = require('../../common/models/challengeContributionModel');
 
 describe('Challenge contributions', () => {
   const model = mongoose.model('ChallengeContribution');
   const originalFind = model.find;
+  const originalFindOne = model.findOne;
+  const originalSave = model.prototype.save;
   const entries = [{_id: 'entry-1'}, {_id: 'entry-2'}];
   let filter;
 
@@ -17,6 +19,25 @@ describe('Challenge contributions', () => {
 
   afterEach(() => {
     model.find = originalFind;
+    model.findOne = originalFindOne;
+    model.prototype.save = originalSave;
+  });
+
+  it('adds text and picture contributions to the team record', async () => {
+    const record = new model({_id: 'entry-1', gameId: 'game-1', challengeId: 'challenge-1', teamId: 'team-1'});
+    model.findOne = async () => record;
+    model.prototype.save = async function () {
+      return this;
+    };
+
+    await addContribution('game-1', 'challenge-1', 'team-1', {text: 'Submitted text'});
+    await addContribution('game-1', 'challenge-1', 'team-1', {picBucketId: 'picture-1'});
+
+    assert.equal(record.contributions.length, 2);
+    assert.equal(record.contributions[0].text, 'Submitted text');
+    assert.equal(record.contributions[1].picBucketId, 'picture-1');
+    assert.ok(record.contributions.every(contribution => contribution.timestamp instanceof Date));
+    assert.ok(record.contributions.every(contribution => contribution._id));
   });
 
   for (const [challengeId, teamId, expected] of [

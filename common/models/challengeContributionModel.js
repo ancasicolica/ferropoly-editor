@@ -8,29 +8,49 @@ const mongoose   = require('mongoose');
 const {Schema}   = mongoose;
 const {v4: uuid} = require('uuid');
 
+const contributionSchema = new Schema({
+  timestamp:   {
+    type:     Date,
+    default:  Date.now,
+    required: true
+  },
+  text:        {
+    type:     String,
+    required: false,
+    trim:     true
+  },
+  picBucketId: {
+    type:     String,
+    required: false,
+    trim:     true
+  }
+}, {
+  _id: true
+});
+
 const challengeContributionSchema = new Schema({
-    _id:         {
+    _id:           {
       type:      String,
       required:  true,
       trim:      true,
       lowercase: true,
       match:     [/^[a-z0-9-]+$/, 'Die ID darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten.']
     },
-    gameId:      {
+    gameId:        {
       type:     String,
       required: true
     },
-    teamId:      {
+    teamId:        {
       type:     String,
       required: true
     },
-    challengeId: {
+    challengeId:   {
       type:     String,
       required: true
     },
-    text:        {
-      type:     String,
-      required: true
+    contributions: {
+      type:    [contributionSchema],
+      default: []
     }
   },
   {
@@ -44,18 +64,26 @@ const ChallengeContribution = mongoose.model('ChallengeContribution', challengeC
  * @param gameId
  * @param challengeId
  * @param teamId
- * @param text
+ * @param options
  */
-async function addContribution(gameId, challengeId, teamId, text) {
-  const challengeContribution       = new ChallengeContribution();
-  if (!gameId || !challengeId || !teamId || !text) {
-    throw new Error('All paremeters in challengeContributionModel.addContribution must be set!');
+async function addContribution(gameId, challengeId, teamId, options) {
+  if (!gameId || !challengeId || !teamId) {
+    throw new Error('All parameters in challengeContributionModel.addContribution must be set!');
   }
-  challengeContribution.gameId      = gameId;
-  challengeContribution.teamId      = teamId;
-  challengeContribution.challengeId = challengeId;
-  challengeContribution.text        = text;
-  challengeContribution._id         = uuid();
+
+  let challengeContribution;
+  let existingContribution = await ChallengeContribution.findOne({gameId, challengeId, teamId});
+  if (existingContribution) {
+    challengeContribution = existingContribution;
+  } else {
+    challengeContribution             = new ChallengeContribution();
+    challengeContribution.gameId      = gameId;
+    challengeContribution.challengeId = challengeId;
+    challengeContribution.teamId      = teamId;
+    challengeContribution._id         = uuid();
+  }
+
+  challengeContribution.contributions.push(options);
   return await challengeContribution.save();
 }
 
