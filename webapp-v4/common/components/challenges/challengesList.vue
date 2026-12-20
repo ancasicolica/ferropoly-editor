@@ -26,7 +26,7 @@
 
 <script setup>
 import {useChallengesStore} from '../../store/challengesStore';
-import {computed, ref} from 'vue';
+import {computed, ref, watch} from 'vue';
 import ChallengesListEntry from './challengesListEntry.vue';
 import {setBoolean, getItem} from '../../lib/sessionStorage';
 
@@ -35,23 +35,11 @@ const props = defineProps({
 });
 
 const challengesStore = useChallengesStore();
-const sortByStart     = computed({
-  get: () => {
-    return getItem('challenges-sort-by-start');
-  },
-  set: val => {
-    setBoolean('challenges-sort-by-start', val);
-  }
-});
+const sortByStart     = ref(getItem('challenges-sort-by-start', true));
+const onlyActive      = ref(getItem('challenges-show-only-active', false));
 
-const onlyActive = computed({
-  get: () => {
-    return getItem('challenges-show-only-active');
-  },
-  set: val => {
-    setBoolean('challenges-show-only-active', val);
-  }
-});
+watch(sortByStart, val => setBoolean('challenges-sort-by-start', val), {flush: 'sync'});
+watch(onlyActive, val => setBoolean('challenges-show-only-active', val), {flush: 'sync'});
 
 const displayedChallenges = computed(() => {
   const challenges = props.showActiveFilter && onlyActive.value

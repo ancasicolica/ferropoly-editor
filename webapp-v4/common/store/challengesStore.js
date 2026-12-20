@@ -65,7 +65,7 @@ export const useChallengesStore = defineStore('Challenges', () => {
       }
     }));
     challenges.value.forEach(challenge => challengeTracker.markSaved(challenge));
-    currentChallenge.value = challenges.value[0] ?? null;
+    currentChallenge.value = null;
     console.log('challenges read', challenges.value);
   }
 
