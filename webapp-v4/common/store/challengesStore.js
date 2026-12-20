@@ -7,10 +7,10 @@
 import {defineStore} from 'pinia'
 import {computed, ref} from 'vue'
 import axios from 'axios';
-import {createNewChallenge} from '../lib/Challenge';
-import {onGameDate, defaultChallengeStart, challengeEndForDuration} from '../lib/challengeSchedule';
-import {getAuthToken} from '../adapters/authToken';
-import {createChallengeTracker} from '../lib/challengeChanges';
+import {Challenge, createNewChallenge} from '../lib/Challenge.js';
+import {onGameDate, defaultChallengeStart, challengeEndForDuration} from '../lib/challengeSchedule.js';
+import {getAuthToken} from '../adapters/authToken.js';
+import {createChallengeTracker} from '../lib/challengeChanges.js';
 
 export const useChallengesStore = defineStore('Challenges', () => {
   const gameId           = ref('')
@@ -57,7 +57,7 @@ export const useChallengesStore = defineStore('Challenges', () => {
       gameDate.value = null;
       throw new Error('Der Spieltag ist ungültig.');
     }
-    challenges.value = resp.data.map(challenge => ({
+    challenges.value = resp.data.map(challenge => new Challenge({
       ...challenge,
       schedule: {
         start: onGameDate(gameDate.value, challenge.schedule?.start),
@@ -81,13 +81,17 @@ export const useChallengesStore = defineStore('Challenges', () => {
     for (let index = challenges.value.length - 1; index >= 0; index--) {
       const challenge = challenges.value[index];
       if (incomingById.has(challenge._id)) {
-        Object.assign(challenge, incomingById.get(challenge._id));
+        const incoming = incomingById.get(challenge._id);
+        Object.assign(challenge, incoming);
+        if (incoming.contributions) {
+          challenge.contributions = new Challenge(incoming).contributions;
+        }
         incomingById.delete(challenge._id);
       } else {
         challenges.value.splice(index, 1);
       }
     }
-    challenges.value.push(...incomingById.values());
+    challenges.value.push(...Array.from(incomingById.values(), challenge => new Challenge(challenge)));
     if (currentChallenge.value && !challenges.value.includes(currentChallenge.value)) {
       currentChallenge.value = challenges.value[0] ?? null;
     }
@@ -123,6 +127,9 @@ export const useChallengesStore = defineStore('Challenges', () => {
     console.log('Saving challenge', gameId.value);
     const resp = await axios.post(`/challenges/${gameId.value}`, {authToken, challenge});
     Object.assign(challenge, resp.data);
+    if (resp.data.contributions) {
+      challenge.contributions = new Challenge(resp.data).contributions;
+    }
     challengeTracker.markSaved(challenge);
     return challenge;
   }

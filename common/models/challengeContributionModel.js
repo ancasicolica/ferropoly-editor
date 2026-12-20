@@ -28,6 +28,28 @@ const contributionSchema = new Schema({
   _id: true
 });
 
+const reviewSchema = new Schema({
+  timestamp:    {
+    type:     Date,
+    default:  Date.now,
+    required: true
+  },
+  accomplished: {
+    type:     Boolean,
+    default:  false,
+    required: true
+  },
+  reward:       {
+    type:    Number,
+    default: 0
+  },
+  comment:        {
+    type:     String,
+    required: false,
+    trim:     true
+  },
+});
+
 const challengeContributionSchema = new Schema({
     _id:           {
       type:      String,
@@ -51,7 +73,11 @@ const challengeContributionSchema = new Schema({
     contributions: {
       type:    [contributionSchema],
       default: []
-    }
+    },
+    review:        {
+      type:    [reviewSchema],
+      default: null
+    },
   },
   {
     timestamps: true // Automatically creates createdAt and updatedAt

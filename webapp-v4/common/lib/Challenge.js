@@ -4,30 +4,42 @@
  * Created: 20.11.2026
  **/
 
-import {get} from 'lodash';
+import lodash from 'lodash';
 import {DateTime} from 'luxon';
+import {ChallengeContribution} from './ChallengeContribution.js';
+
+const {get} = lodash;
 
 class Challenge {
   constructor(challenge = {}) {
-    this._id         = get(challenge, '_id', null);
-    this.gameId      = get(challenge, 'gameId', '');
-    this.title       = get(challenge, 'title', '');
-    this.description = get(challenge, 'description', '');
-    this.schedule    = {
+    this._id           = get(challenge, '_id', null);
+    this.gameId        = get(challenge, 'gameId', '');
+    this.title         = get(challenge, 'title', '');
+    this.description   = get(challenge, 'description', '');
+    this.revision      = get(challenge, 'revision', 0);
+    this.schedule      = {
       start: get(challenge, 'schedule.start', null),
       end:   get(challenge, 'schedule.end', null),
     };
-    this.proof       = {
+    this.proof         = {
       picture: get(challenge, 'proof.picture', true),
       call:    get(challenge, 'proof.call', false),
       text:    get(challenge, 'proof.text', false),
     };
-    this.reward      = {
+    this.reward        = {
       min: get(challenge, 'reward.min', 1000),
       max: get(challenge, 'reward.max', 10000),
     };
-    this.createdAt   = get(challenge, 'createdAt', null);
-    this.updatedAt   = get(challenge, 'updatedAt', null);
+    this.contributions = get(challenge, 'contributions', []).map(contribution =>
+      contribution instanceof ChallengeContribution ? contribution : new ChallengeContribution(contribution));
+    this.createdAt     = get(challenge, 'createdAt', null);
+    this.updatedAt     = get(challenge, 'updatedAt', null);
+  }
+
+  addContribution(contribution) {
+    const item = contribution instanceof ChallengeContribution ? contribution : new ChallengeContribution(contribution);
+    this.contributions.push(item);
+    return item;
   }
 }
 
@@ -37,7 +49,7 @@ class Challenge {
  * @param options
  * @return {Challenge|void}
  */
-const createNewChallenge = function(gameId, options = {}) {
+const createNewChallenge = function (gameId, options = {}) {
   if (!gameId) {
     return console.error('createNewChallenge expects a gameId');
   }
@@ -45,7 +57,7 @@ const createNewChallenge = function(gameId, options = {}) {
     gameId,
     createdAt: DateTime.now().toJSDate(),
     updatedAt: DateTime.now().toJSDate(),
-    title: options.title || ''
+    title:     options.title || ''
   })
 }
 
