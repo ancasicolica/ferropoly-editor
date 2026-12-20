@@ -9,6 +9,9 @@
     <label class="sort-option">
       <input v-model="sortByStart" type="checkbox" /> Nach Startzeit sortieren
     </label>
+    <label v-if="showActiveFilter" class="sort-option">
+      <input v-model="onlyActive" type="checkbox" /> Nur aktive anzeigen
+    </label>
     <div class="challenge-entries">
       <button v-for="(challenge, index) in displayedChallenges" :key="challenge._id ?? index"
               type="button" class="challenge-select"
@@ -25,20 +28,44 @@
 import {useChallengesStore} from '../../store/challengesStore';
 import {computed, ref} from 'vue';
 import ChallengesListEntry from './challengesListEntry.vue';
+import {setBoolean, getItem} from '../../lib/sessionStorage';
+
+const props = defineProps({
+  showActiveFilter: {type: Boolean, default: false}
+});
 
 const challengesStore = useChallengesStore();
-const sortByStart     = ref(true);
+const sortByStart     = computed({
+  get: () => {
+    return getItem('challenges-sort-by-start');
+  },
+  set: val => {
+    setBoolean('challenges-sort-by-start', val);
+  }
+});
+
+const onlyActive = computed({
+  get: () => {
+    return getItem('challenges-show-only-active');
+  },
+  set: val => {
+    setBoolean('challenges-show-only-active', val);
+  }
+});
 
 const displayedChallenges = computed(() => {
+  const challenges = props.showActiveFilter && onlyActive.value
+      ? challengesStore.challenges.filter(challenge => challenge.isActive())
+      : challengesStore.challenges;
   if (!sortByStart.value) {
-    return challengesStore.challenges;
+    return challenges;
   }
   const startTime = challenge => {
     const start = challenge.schedule?.start;
     const time  = start ? new Date(start).getTime() : NaN;
     return Number.isNaN(time) ? Infinity : time;
   };
-  return [...challengesStore.challenges].sort((a, b) => startTime(a) - startTime(b));
+  return [...challenges].sort((a, b) => startTime(a) - startTime(b));
 });
 </script>
 

@@ -31,3 +31,19 @@ test('Challenge lädt und ergänzt ChallengeContribution-Instanzen', () => {
   assert.strictEqual(challenge.addContribution(existing), existing);
   assert.deepEqual(new Challenge().contributions, []);
 });
+
+test('Challenge ist im Zeitfenster oder bei offener Bewertung aktiv', t => {
+  const now = Date.parse('2026-12-20T12:00:00Z');
+  t.mock.method(Date, 'now', () => now);
+  const active = (start, end, contributions = []) => new Challenge({schedule: {start, end}, contributions}).isActive();
+
+  assert.equal(active(new Date(now - 1000), new Date(now + 1000)), true);
+  assert.equal(active(new Date(now).toISOString(), new Date(now + 1000).toISOString()), true);
+  assert.equal(active(new Date(now - 1000), new Date(now)), true);
+  assert.equal(active(new Date(now + 1000), new Date(now + 2000)), false);
+  assert.equal(active(new Date(now - 2000), new Date(now - 1000)), false);
+  assert.equal(active(null, null), false);
+  assert.equal(active('invalid', new Date(now + 1000)), false);
+  assert.equal(active(null, null, [{contributions: [{text: 'Beitrag'}]}]), true);
+  assert.equal(active(null, null, [{contributions: [{text: 'Beitrag'}], review: []}]), false);
+});

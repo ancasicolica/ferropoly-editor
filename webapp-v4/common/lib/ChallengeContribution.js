@@ -18,6 +18,18 @@ class ChallengeContribution {
     this.createdAt     = get(contribution, 'createdAt', null);
     this.updatedAt     = get(contribution, 'updatedAt', null);
   }
+
+  /**
+   * Returns true if the challenge contribution needs a review from the game hosts
+   * @return {boolean}
+   */
+  reviewRequired() {
+    if (!this.contributions || this.contributions.length < 1) {
+      return false;
+    }
+    // We have contributions. Check if they're reviewed
+    return this.review === null;
+  }
 }
 
 export {ChallengeContribution};

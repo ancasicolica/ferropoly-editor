@@ -41,6 +41,29 @@ class Challenge {
     this.contributions.push(item);
     return item;
   }
+
+  /**
+   * A challenge is either active if we're in the current time frame of the challenge
+   * OR if there are any contributions of teams which have to be reviewed
+   * @return {boolean}
+   */
+  isActive() {
+    let active = false;
+
+    if (this.schedule?.start != null && this.schedule?.end != null) {
+      const now = Date.now();
+      active = new Date(this.schedule.start).getTime() <= now && now <= new Date(this.schedule.end).getTime();
+    }
+
+    if (this.contributions && this.contributions.length > 0) {
+      this.contributions.forEach(c => {
+        if (c.reviewRequired()) {
+          active = true;
+        }
+      })
+    }
+    return active;
+  }
 }
 
 /**
