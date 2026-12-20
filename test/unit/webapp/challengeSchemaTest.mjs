@@ -8,7 +8,7 @@ const validChallenge = () => ({
   title: 'Eine Challenge',
   description: '<p>Eine ausführliche Beschreibung der Aufgabe für Teams.</p>',
   schedule: {start: '2026-11-20T10:00:00.000Z', end: new Date('2026-11-20T11:00:00.000Z')},
-  proof: {picture: true, call: false, text: false},
+  proof: {picture: true, video: false, call: false, text: false},
   reward: {min: 1000, max: 10000},
   createdAt: null,
   updatedAt: null
@@ -80,8 +80,21 @@ test('fordert mindestens eine Nachweis-Option', () => {
   assert.equal(result.success, false);
   assert.deepEqual(result.error.issues.map(issue => issue.path.join('.')), ['proof']);
 
-  for (const key of ['picture', 'call', 'text']) {
-    challenge.proof = {picture: false, call: false, text: false, [key]: true};
-    assert.equal(challengeSchema.safeParse(challenge).success, true);
+  for (const key of ['picture', 'video', 'call', 'text']) {
+    challenge.proof = {picture: false, video: false, call: false, text: false, [key]: true};
+    const parsed = challengeSchema.safeParse(challenge);
+    assert.equal(parsed.success, true);
+    assert.equal(parsed.data.proof[key], true);
   }
+});
+
+test('validiert Video als Boolean und ergänzt es bei alten Challenges', () => {
+  const challenge = validChallenge();
+  challenge.proof.video = 'true';
+  const invalid = challengeSchema.safeParse(challenge);
+  assert.equal(invalid.success, false);
+  assert.deepEqual(invalid.error.issues.map(issue => issue.path.join('.')), ['proof.video']);
+
+  delete challenge.proof.video;
+  assert.equal(challengeSchema.parse(challenge).proof.video, false);
 });

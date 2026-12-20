@@ -50,6 +50,10 @@ const challengeSchema = new Schema({
         type:    Boolean,
         default: true
       },
+      video: {
+        type:    Boolean,
+        default: false
+      },
       call:    {
         type:    Boolean,
         default: false

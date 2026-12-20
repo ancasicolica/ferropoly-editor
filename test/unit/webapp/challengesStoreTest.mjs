@@ -9,7 +9,7 @@ import {useChallengesStore} from '../../../webapp-v4/common/store/challengesStor
 const data = {
   _id: 'challenge-1', gameId: 'game-1', title: 'Challenge', description: 'Beschreibung', revision: 3,
   schedule: {start: '2026-11-20T10:00:00.000Z', end: '2026-11-20T11:00:00.000Z'},
-  proof: {picture: false, call: true, text: true}, reward: {min: 2000, max: 5000},
+  proof: {picture: false, video: true, call: true, text: true}, reward: {min: 2000, max: 5000},
   createdAt: '2026-11-19T10:00:00.000Z', updatedAt: '2026-11-19T11:00:00.000Z'
 };
 
@@ -18,8 +18,32 @@ test('Challenge übernimmt die Modellfelder und deren Standardwerte', () => {
   const challenge = createNewChallenge('game-1');
   assert.ok(challenge instanceof Challenge);
   assert.equal(challenge.revision, 0);
-  assert.deepEqual(challenge.proof, {picture: true, call: false, text: false});
+  assert.deepEqual(challenge.proof, {picture: true, video: false, call: false, text: false});
+  assert.equal(new Challenge({proof: {picture: false}}).proof.video, false);
   assert.deepEqual(challenge.reward, {min: 1000, max: 10000});
+});
+
+test('Store speichert einen Video-Nachweis und übernimmt die Serverantwort', async () => {
+  const originalGet = axios.get;
+  const originalPost = axios.post;
+  try {
+    axios.get = async () => ({data: {authToken: 'token'}});
+    axios.post = async (url, body) => {
+      assert.equal(body.challenge.proof.video, true);
+      assert.equal(body.challenge.proof.picture, false);
+      return {data: {...body.challenge, _id: 'challenge-video'}};
+    };
+    setActivePinia(createPinia());
+    const store = useChallengesStore();
+    store.gameId = 'game-1';
+    store.currentChallenge = new Challenge({gameId: 'game-1', proof: {picture: false, video: true}});
+    await store.saveCurrentChallenge();
+    assert.equal(store.currentChallenge.proof.video, true);
+    assert.equal(store.currentChallenge._id, 'challenge-video');
+  } finally {
+    axios.get = originalGet;
+    axios.post = originalPost;
+  }
 });
 
 test('Store verwendet Challenge-Instanzen beim Laden, Aktualisieren, Anlegen und Speichern', async () => {

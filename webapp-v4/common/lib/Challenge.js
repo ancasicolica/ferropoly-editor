@@ -23,6 +23,7 @@ class Challenge {
     };
     this.proof         = {
       picture: get(challenge, 'proof.picture', true),
+      video:   get(challenge, 'proof.video', false),
       call:    get(challenge, 'proof.call', false),
       text:    get(challenge, 'proof.text', false),
     };

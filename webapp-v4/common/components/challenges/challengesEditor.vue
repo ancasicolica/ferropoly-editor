@@ -70,6 +70,11 @@
             <label for="proof-picture">Foto</label>
           </div>
           <div class="proof-option">
+            <Checkbox v-model="challenge.proof.video" input-id="proof-video" binary
+                      :invalid="!!fieldError('proof.video')" />
+            <label for="proof-video">Video</label>
+          </div>
+          <div class="proof-option">
             <Checkbox v-model="challenge.proof.call" input-id="proof-call" binary
                       :invalid="!!fieldError('proof.call')" />
             <label for="proof-call">Anruf</label>
@@ -80,7 +85,7 @@
             <label for="proof-text">Text</label>
           </div>
         </div>
-        <template v-for="key in ['picture', 'call', 'text']" :key="key">
+        <template v-for="key in ['picture', 'video', 'call', 'text']" :key="key">
           <Message v-if="fieldError(`proof.${key}`)" severity="error" size="small" variant="simple">
             {{ fieldError(`proof.${key}`) }}
           </Message>

@@ -32,9 +32,10 @@ const challengeSchema = z.object({
   }),
   proof:       z.object({
     picture: z.boolean(),
+    video:   z.boolean().default(false),
     call:    z.boolean(),
     text:    z.boolean()
-  }).refine(({picture, call, text}) => picture || call || text, {
+  }).refine(({picture, video, call, text}) => picture || video || call || text, {
     message: 'Bitte mindestens einen Nachweis auswählen.'
   }),
   reward:      z.object({
