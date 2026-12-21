@@ -9,7 +9,7 @@ module.exports = function (settings) {
 
   settings.server = {
     port    : 3102,
-    host    : 'app.ferropoly.ch',
+    host    : '127.0.0.1',
     serverId: 'editor-app.ferropoly.ch-v' + settings.version
   };
 
