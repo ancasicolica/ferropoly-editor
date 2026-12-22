@@ -136,7 +136,7 @@ async function getCurrentChallenges(gameId) {
  * @param challengeId
  */
 async function getChallenge(gameId, challengeId) {
-  return await Challenge.find({gameId: gameId, _id: challengeId})
+  return await Challenge.findOne({gameId: gameId, _id: challengeId})
     .select('+description')
     .lean()
     .exec();
