@@ -98,6 +98,34 @@ export const useChallengesStore = defineStore('Challenges', () => {
   }
 
   /**
+   * Removes expired challenges
+   */
+  function cleanChallenges() {
+    const now = Date.now();
+    challenges.value = challenges.value.filter(item => {
+      const end = item.schedule?.end;
+      if (end == null) {
+        return true;
+      }
+      const endTime = new Date(end).getTime();
+      return !Number.isFinite(endTime) || endTime >= now;
+    });
+    if (currentChallenge.value && !challenges.value.includes(currentChallenge.value)) {
+      currentChallenge.value = challenges.value[0] ?? null;
+    }
+  }
+
+  /**
+   * Adds a challenge and removes expired challenges
+   * @param {Challenge|Object} challenge
+   */
+  function addChallenge(challenge) {
+    const newChallenge = challenge instanceof Challenge ? challenge : new Challenge(challenge);
+    challenges.value = [...challenges.value, newChallenge];
+    cleanChallenges();
+  }
+
+  /**
    * Adds a new challenge
    */
   function addNewChallenge() {
@@ -161,6 +189,8 @@ export const useChallengesStore = defineStore('Challenges', () => {
     challengeActive,
     fetchData,
     fetchCurrentChallenges,
+    addChallenge,
+    cleanChallenges,
     currentChallenge,
     addNewChallenge,
     saveCurrentChallenge,
