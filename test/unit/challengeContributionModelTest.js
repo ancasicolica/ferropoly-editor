@@ -1,11 +1,13 @@
 const assert = require('node:assert/strict');
 const mongoose = require('mongoose');
-const {addContribution, getContributions} = require('../../common/models/challengeContributionModel');
+const {addContribution, addReview, getContributions} = require('../../common/models/challengeContributionModel');
 
 describe('Challenge contributions', () => {
   const model = mongoose.model('ChallengeContribution');
+  const collection = model.collection;
   const originalFind = model.find;
   const originalFindOne = model.findOne;
+  const originalFindOneAndUpdate = collection.findOneAndUpdate;
   const originalSave = model.prototype.save;
   const entries = [{_id: 'entry-1'}, {_id: 'entry-2'}];
   let filter;
@@ -20,6 +22,7 @@ describe('Challenge contributions', () => {
   afterEach(() => {
     model.find = originalFind;
     model.findOne = originalFindOne;
+    collection.findOneAndUpdate = originalFindOneAndUpdate;
     model.prototype.save = originalSave;
   });
 
@@ -38,6 +41,19 @@ describe('Challenge contributions', () => {
     assert.equal(record.contributions[1].picBucketId, 'picture-1');
     assert.ok(record.contributions.every(contribution => contribution.timestamp instanceof Date));
     assert.ok(record.contributions.every(contribution => contribution._id));
+  });
+
+  it('sets one review atomically when contributions exist', async () => {
+    let update;
+    collection.findOneAndUpdate = async (...args) => { update = args; return null; };
+
+    assert.equal(await addReview('game-1', 'challenge-1', 'team-1', {accomplished: true, reward: 1000}), null);
+    assert.deepEqual(update[0], {gameId: 'game-1', challengeId: 'challenge-1', teamId: 'team-1', 'contributions.0': {$exists: true}, review: null});
+    assert.equal(Array.isArray(update[1]), false);
+    assert.equal(update[1].$set.review.accomplished, true);
+    assert.equal(update[1].$set.review.reward, 1000);
+    assert.ok(update[1].$set.review.timestamp instanceof Date);
+    assert.ok(update[1].$set.review._id instanceof mongoose.Types.ObjectId);
   });
 
   for (const [challengeId, teamId, expected] of [

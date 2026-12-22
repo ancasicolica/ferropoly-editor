@@ -45,7 +45,7 @@ const contributions = computed(() => props.challenge.contributions || []);
 const contributionCount = computed(() => contributions.value.length);
 const pendingReviewCount = computed(() => contributions.value.filter(contribution => contribution.reviewRequired()).length);
 const fulfilledContributionCount = computed(() => contributions.value.filter(contribution =>
-  contribution.review?.at(-1)?.accomplished === true).length);
+  contribution.review?.accomplished === true).length);
 const contributionSummary = computed(() => {
   if (!contributionCount.value) {
     const start = props.challenge.schedule?.start;
