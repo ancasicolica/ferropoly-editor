@@ -11,7 +11,16 @@
       {{ formatGameTime(challenge.schedule.start) }} –
       {{ formatGameTime(challenge.schedule?.end) }}
     </div>
-    <div v-if="status" class="challenge-status">
+    <template v-if="evaluationMode">
+      <div v-if="pendingReviewCount" class="challenge-status">
+        <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+        Ausstehende Bewertungen: {{ pendingReviewCount }}
+      </div>
+      <div v-if="contributionSummary" class="challenge-summary">
+        {{ contributionSummary }}
+      </div>
+    </template>
+    <div v-else-if="status" class="challenge-status">
       <i class="pi pi-exclamation-triangle" aria-hidden="true"></i> {{ status }}
     </div>
   </div>
@@ -28,9 +37,24 @@ const props = defineProps({
     type:     Object,
     required: true,
   },
+  evaluationMode: {type: Boolean, default: false},
 });
 
 const challengesStore = useChallengesStore();
+const contributions = computed(() => props.challenge.contributions || []);
+const contributionCount = computed(() => contributions.value.length);
+const pendingReviewCount = computed(() => contributions.value.filter(contribution => contribution.reviewRequired()).length);
+const fulfilledContributionCount = computed(() => contributions.value.filter(contribution =>
+  contribution.review?.at(-1)?.accomplished === true).length);
+const contributionSummary = computed(() => {
+  if (!contributionCount.value) {
+    const start = props.challenge.schedule?.start;
+    const startTime = start == null ? NaN : new Date(start).getTime();
+    return Number.isFinite(startTime) && startTime <= Date.now() ? 'Keine Beiträge' : '';
+  }
+  const contributionLabel = contributionCount.value === 1 ? 'Beitrag' : 'Beiträge';
+  return `${contributionCount.value} ${contributionLabel}, ${fulfilledContributionCount.value} erfüllt`;
+});
 const status = computed(() => {
   if (!challengeSchema.safeParse(props.challenge).success) return 'Ungültige Daten – nicht gespeichert';
   return challengesStore.isChallengeUnsaved(props.challenge) ? 'Noch nicht gespeichert' : '';
@@ -50,6 +74,10 @@ const status = computed(() => {
 
 .challenge-time {
   color: #6b7280;
+}
+
+.challenge-summary {
+  color: #4b5563;
 }
 
 .challenge-status {

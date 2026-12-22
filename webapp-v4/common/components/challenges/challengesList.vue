@@ -18,7 +18,7 @@
               :class="{selected: challengesStore.currentChallenge === challenge}"
               :aria-pressed="challengesStore.currentChallenge === challenge"
               @click="challengesStore.currentChallenge = challenge">
-        <challenges-list-entry :challenge="challenge" />
+        <challenges-list-entry :challenge="challenge" :evaluation-mode="evaluationMode" />
       </button>
     </div>
   </div>
@@ -31,7 +31,8 @@ import ChallengesListEntry from './challengesListEntry.vue';
 import {setBoolean, getItem} from '../../lib/sessionStorage';
 
 const props = defineProps({
-  showActiveFilter: {type: Boolean, default: false}
+  showActiveFilter: {type: Boolean, default: false},
+  evaluationMode: {type: Boolean, default: false}
 });
 
 const challengesStore = useChallengesStore();
