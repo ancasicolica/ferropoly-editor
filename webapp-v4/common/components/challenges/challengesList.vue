@@ -6,9 +6,6 @@
 
 <template>
   <div class="challenges-list-content">
-    <label class="sort-option">
-      <input v-model="sortByStart" type="checkbox" /> Nach Startzeit sortieren
-    </label>
     <label v-if="showActiveFilter" class="sort-option">
       <input v-model="onlyActive" type="checkbox" /> Nur aktive anzeigen
     </label>
@@ -36,19 +33,14 @@ const props = defineProps({
 });
 
 const challengesStore = useChallengesStore();
-const sortByStart     = ref(getItem('challenges-sort-by-start', true));
 const onlyActive      = ref(getItem('challenges-show-only-active', false));
 
-watch(sortByStart, val => setBoolean('challenges-sort-by-start', val), {flush: 'sync'});
 watch(onlyActive, val => setBoolean('challenges-show-only-active', val), {flush: 'sync'});
 
 const displayedChallenges = computed(() => {
   const challenges = props.showActiveFilter && onlyActive.value
       ? challengesStore.challenges.filter(challenge => challenge.isActive())
       : challengesStore.challenges;
-  if (!sortByStart.value) {
-    return challenges;
-  }
   const startTime = challenge => {
     const start = challenge.schedule?.start;
     const time  = start ? new Date(start).getTime() : NaN;
