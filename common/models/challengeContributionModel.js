@@ -124,8 +124,8 @@ async function addContribution(gameId, challengeId, teamId, options) {
 /**
  * Gets contributions
  * @param gameId  mandatory
- * @param challengeId optional
- * @param teamId optional
+ * @param challengeId optional; when omitted, contributions for all challenges are matched
+ * @param teamId optional; can be used without challengeId to match all contributions for a team
  */
 async function getContributions(gameId, challengeId = null, teamId = null) {
   if (!gameId) {
