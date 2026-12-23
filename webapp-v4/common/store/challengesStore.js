@@ -8,6 +8,7 @@ import {defineStore} from 'pinia'
 import {computed, ref} from 'vue'
 import axios from 'axios';
 import {Challenge, createNewChallenge} from '../lib/Challenge.js';
+import {ChallengeContribution} from '../lib/ChallengeContribution.js';
 import {onGameDate, defaultChallengeStart, challengeEndForDuration} from '../lib/challengeSchedule.js';
 import {getAuthToken} from '../adapters/authToken.js';
 import {createChallengeTracker} from '../lib/challengeChanges.js';
@@ -95,6 +96,48 @@ export const useChallengesStore = defineStore('Challenges', () => {
     if (currentChallenge.value && !challenges.value.includes(currentChallenge.value)) {
       currentChallenge.value = challenges.value[0] ?? null;
     }
+  }
+
+  /**
+   * Loads contributions for this game's challenges and updates matching challenges in the store.
+   * @param {{challengeId?: string|null, teamId?: string|null}} [filters] Optional challenge and team filters.
+   * @returns {Promise<ChallengeContribution[]>} The matching contributions as model instances.
+   */
+  async function loadContributions({challengeId = null, teamId = null} = {}) {
+    if (!gameId.value) {
+      return [];
+    }
+
+    const url = [`/challengeContribute/${encodeURIComponent(gameId.value)}`];
+    if (challengeId) {
+      url.push(encodeURIComponent(challengeId));
+    } else if (teamId) {
+      url.push('team');
+    }
+    if (teamId) {
+      url.push(encodeURIComponent(teamId));
+    }
+
+    const response = await axios.get(url.join('/'));
+    const contributions = response.data.map(item => new ChallengeContribution(item));
+    const challengesToUpdate = challengeId
+      ? challenges.value.filter(challenge => challenge._id === challengeId)
+      : challenges.value;
+
+    challengesToUpdate.forEach(challenge => {
+      const challengeContributions = contributions.filter(contribution => contribution.challengeId === challenge._id);
+      if (teamId) {
+        challenge.contributions = [
+          ...(challenge.contributions || []).filter(contribution => contribution.teamId !== teamId),
+          ...challengeContributions
+        ];
+        challenge.teamContributionsLoaded = true;
+      } else {
+        challenge.contributions = challengeContributions;
+      }
+    });
+
+    return contributions;
   }
 
   /**
@@ -189,6 +232,7 @@ export const useChallengesStore = defineStore('Challenges', () => {
     challengeActive,
     fetchData,
     fetchCurrentChallenges,
+    loadContributions,
     addChallenge,
     cleanChallenges,
     currentChallenge,
