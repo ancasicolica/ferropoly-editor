@@ -13,6 +13,7 @@ class ChallengeContribution {
     this.teamId        = get(contribution, 'teamId', '');
     this.challengeId   = get(contribution, 'challengeId', '');
     this.contributions = get(contribution, 'contributions', []).map(entry => ({...entry}));
+    this.previouslyRejected = get(contribution, 'previouslyRejected', false);
     const review       = get(contribution, 'review', null);
     this.review        = review === null ? null : {...review};
     this.createdAt     = get(contribution, 'createdAt', null);

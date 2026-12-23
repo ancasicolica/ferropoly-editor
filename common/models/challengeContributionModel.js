@@ -78,6 +78,10 @@ const challengeContributionSchema = new Schema({
       type:    reviewSchema,
       default: null
     },
+    previouslyRejected: {
+      type:    Boolean,
+      default: false
+    },
   },
   {
     timestamps: true // Automatically creates createdAt and updatedAt
@@ -102,6 +106,7 @@ async function addContribution(gameId, challengeId, teamId, options) {
   if (existingContribution) {
     challengeContribution = existingContribution;
     if (challengeContribution.review?.accomplished === false) {
+      challengeContribution.previouslyRejected = true;
       challengeContribution.review = null;
     }
   } else {
@@ -148,7 +153,7 @@ async function addReview(gameId, challengeId, teamId, review) {
   const entry = {_id: new mongoose.Types.ObjectId(), timestamp: new Date(), ...review};
   return await ChallengeContribution.findOneAndUpdate(
     {gameId, challengeId, teamId, 'contributions.0': {$exists: true}, $or: [{review: null}, {'review.accomplished': false}]},
-    {$set: {review: entry, updatedAt: new Date()}},
+    {$set: {review: entry, previouslyRejected: false, updatedAt: new Date()}},
     {returnDocument: 'after'}
   ).exec();
 }
