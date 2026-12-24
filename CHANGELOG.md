@@ -1,5 +1,7 @@
 # Changelog Ferropoly Editor
 
+* Dependency updates
+
 ## v4.6.0 24.12.26 Preview
 * Challenges eingeführt, ist noch Testversion
 
