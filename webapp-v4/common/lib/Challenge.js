@@ -28,8 +28,8 @@ class Challenge {
       text:    get(challenge, 'proof.text', false),
     };
     this.reward        = {
-      min: get(challenge, 'reward.min', 1000),
-      max: get(challenge, 'reward.max', 10000),
+      min: get(challenge, 'reward.min', 20000),
+      max: get(challenge, 'reward.max', 20000),
     };
     this.contributions = get(challenge, 'contributions', []).map(contribution =>
       contribution instanceof ChallengeContribution ? contribution : new ChallengeContribution(contribution));
