@@ -35,8 +35,8 @@ const challengeSchema = z.object({
     video:   z.boolean().default(false),
     call:    z.boolean(),
     text:    z.boolean()
-  }).refine(({picture, video, call, text}) => picture || video || call || text, {
-    message: 'Bitte mindestens einen Nachweis auswählen.'
+  }).refine(({picture, video, text}) => picture || video || text, {
+    message: 'Bitte mindestens Text, Foto oder Video als Nachweis auswählen.'
   }),
   reward:      z.object({
     min: z.number({error: 'Bitte eine Zahl eingeben.'}).int('Bitte eine ganze Zahl eingeben.')

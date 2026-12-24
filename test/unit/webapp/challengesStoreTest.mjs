@@ -23,6 +23,19 @@ test('Challenge übernimmt die Modellfelder und deren Standardwerte', () => {
   assert.deepEqual(challenge.reward, {min: 1000, max: 10000});
 });
 
+test('neue Challenges verwenden standardmässig einen fixen Betrag', () => {
+  setActivePinia(createPinia());
+  const store = useChallengesStore();
+  store.gameId = 'game-1';
+  store.gameDate = new Date('2026-11-20T00:00:00.000Z');
+  store.gameStart = '08:00';
+  store.gameEnd = '18:00';
+
+  store.addNewChallenge();
+
+  assert.equal(store.currentChallenge.reward.min, store.currentChallenge.reward.max);
+});
+
 test('Store speichert einen Video-Nachweis und übernimmt die Serverantwort', async () => {
   const originalGet = axios.get;
   const originalPost = axios.post;

@@ -73,19 +73,25 @@ test('validiert technische Felder und die Nachweis-Optionen', () => {
     ['_id', 'createdAt', 'proof.call']);
 });
 
-test('fordert mindestens eine Nachweis-Option', () => {
+test('fordert mindestens Text, Foto oder Video als Nachweis', () => {
   const challenge = validChallenge();
   challenge.proof.picture = false;
   const result = challengeSchema.safeParse(challenge);
   assert.equal(result.success, false);
   assert.deepEqual(result.error.issues.map(issue => issue.path.join('.')), ['proof']);
 
-  for (const key of ['picture', 'video', 'call', 'text']) {
+  for (const key of ['picture', 'video', 'text']) {
     challenge.proof = {picture: false, video: false, call: false, text: false, [key]: true};
     const parsed = challengeSchema.safeParse(challenge);
     assert.equal(parsed.success, true);
     assert.equal(parsed.data.proof[key], true);
   }
+
+  challenge.proof = {picture: false, video: false, call: true, text: false};
+  assert.equal(challengeSchema.safeParse(challenge).success, false);
+
+  challenge.proof.picture = true;
+  assert.equal(challengeSchema.safeParse(challenge).success, true);
 });
 
 test('validiert Video als Boolean und ergänzt es bei alten Challenges', () => {

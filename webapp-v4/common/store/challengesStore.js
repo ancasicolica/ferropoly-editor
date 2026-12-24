@@ -173,6 +173,7 @@ export const useChallengesStore = defineStore('Challenges', () => {
    */
   function addNewChallenge() {
     const challenge          = createNewChallenge(gameId.value, {title: `Challenge ${challenges.value.length + 1}`});
+    challenge.reward.max     = challenge.reward.min;
     challenge.schedule.start = defaultChallengeStart(gameDate.value);
     challenge.schedule.end   = challengeEndForDuration(gameDate.value, challenge.schedule.start, 60,
       gameStart.value, gameEnd.value);

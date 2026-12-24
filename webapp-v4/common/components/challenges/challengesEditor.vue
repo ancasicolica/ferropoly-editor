@@ -63,7 +63,12 @@
 
       <section class="editor-section" aria-labelledby="challenge-proof">
         <h3 id="challenge-proof">Nachweis</h3>
-        <div class="proof-options">
+        <div class="proof-upload-options">
+          <div class="proof-option">
+            <Checkbox v-model="challenge.proof.text" input-id="proof-text" binary
+                      :invalid="!!fieldError('proof.text')" />
+            <label for="proof-text">Text</label>
+          </div>
           <div class="proof-option">
             <Checkbox v-model="challenge.proof.picture" input-id="proof-picture" binary
                       :invalid="!!fieldError('proof.picture')" />
@@ -74,16 +79,11 @@
                       :invalid="!!fieldError('proof.video')" />
             <label for="proof-video">Video</label>
           </div>
-          <div class="proof-option">
-            <Checkbox v-model="challenge.proof.call" input-id="proof-call" binary
-                      :invalid="!!fieldError('proof.call')" />
-            <label for="proof-call">Anruf</label>
-          </div>
-          <div class="proof-option">
-            <Checkbox v-model="challenge.proof.text" input-id="proof-text" binary
-                      :invalid="!!fieldError('proof.text')" />
-            <label for="proof-text">Text</label>
-          </div>
+        </div>
+        <div class="proof-call-option">
+          <Checkbox v-model="challenge.proof.call" input-id="proof-call" binary
+                    :invalid="!!fieldError('proof.call')" />
+          <label for="proof-call">Anruf nach Upload Nachweis notwendig</label>
         </div>
         <template v-for="key in ['picture', 'video', 'call', 'text']" :key="key">
           <Message v-if="fieldError(`proof.${key}`)" severity="error" size="small" variant="simple">
@@ -454,16 +454,20 @@ const start = computed({
   outline: 1px solid var(--p-form-field-invalid-border-color);
 }
 
-.proof-options {
+.proof-upload-options {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.5rem;
 }
 
-.proof-option, .reward-option {
+.proof-option, .proof-call-option, .reward-option {
   display: flex;
   align-items: center;
   gap: 0.25rem;
+}
+
+.proof-call-option {
+  margin-top: 0.75rem;
 }
 
 .reward-option {
