@@ -2,6 +2,7 @@ const {merge}               = require('webpack-merge');
 const common                = require('./webpack.common.js');
 const path                  = require('path');
 const BundleAnalyzerPlugin  = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
+const TerserPlugin          = require('terser-webpack-plugin');
 const HtmlWebpackPlugin     = require('html-webpack-plugin');
 const ferropolyApps         = require('./ferropolyApps.js');
 const FaviconsWebpackPlugin = require('favicons-webpack-plugin');
@@ -49,6 +50,7 @@ module.exports = merge(common, {
     children: true
   },
   optimization: {
+    minimizer: [new TerserPlugin()],
     splitChunks: {
       chunks                : 'all',
       minSize               : 30000,

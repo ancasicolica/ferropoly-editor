@@ -32,7 +32,7 @@
 </template>
 
 <script setup>
-import {computed, defineProps, defineEmits} from 'vue';
+import {computed} from 'vue';
 import {get} from 'lodash';
 import Avatar from 'primevue/avatar';
 import Card from 'primevue/card';

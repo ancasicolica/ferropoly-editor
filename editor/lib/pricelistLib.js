@@ -73,8 +73,6 @@ function createPropertyList(gp, props, loggerFct) {
  * @param props  Properties
  * @returns {Array}
  */
-
-/*eslint-disable no-loop-func*/
 function extractRanges(props) {
   let ranges = [];
   for (let i = 0; i < 6; i++) {
@@ -86,8 +84,6 @@ function extractRanges(props) {
   }
   return ranges;
 }
-
-/*eslint-enable no-loop-func*/
 
 /**
  * Creates the price list array: concatenates all ranges to one list and sets the absoulte position inside the list

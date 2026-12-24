@@ -32,7 +32,7 @@ import {get} from 'lodash';
 import {storeToRefs} from 'pinia';
 import {useEditorPropertiesStore} from '../../../../lib/store/EditorPropertiesStore';
 
-import {computed, defineProps} from 'vue'
+import {computed} from 'vue'
 
 const props = defineProps({
   property: {
