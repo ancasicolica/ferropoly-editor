@@ -1,5 +1,8 @@
 # Changelog Ferropoly Editor
 
+## v4.6.0 24.12.26 Preview
+* Challenges eingeführt, ist noch Testversion
+
 ## v4.5.1 8.12.26
 * Potentieller Angriff auf Login-Route unterbunden
 
