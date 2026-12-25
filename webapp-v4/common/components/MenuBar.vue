@@ -3,6 +3,19 @@
   Christian Kuster, CH-8342 Wernetshausen, christian@kusti.ch
   Created: 19.05.2024
 
+  To display a badge, add a badge configuration to a top-level item in the
+  elements prop. Submenu items do not display badges.
+
+    import {ref} from 'vue';
+
+    const unreadCount = ref(0);
+    const elements = [
+      {label: 'Messages', route: 'messages', badge: {value: unreadCount, severity: 'info'}}
+    ];
+
+  Bind the array with :elements="elements". Pass a ref or computed ref directly
+  (without .value), or use a getter such as () => store.unreadCount, to keep the
+  badge up to date. A fixed value also works. Omit severity for the PrimeVue default.
 -->
 <template>
   <prime-menubar :model="elements" exact="false">
@@ -22,12 +35,21 @@
                    :id="item.key">
         <a class="v-ripple" :href="href" v-bind="props.action" @click="navigate">
           <span :class="item.icon"></span>
-          <span>{{ item.label }}</span>
+          <prime-overlay-badge v-if="root && item.badge" :value="getBadgeValue(item.badge.value)"
+                               :severity="item.badge.severity">
+            <span>{{ item.label }}</span>
+          </prime-overlay-badge>
+          <span v-else>{{ item.label }}</span>
         </a>
       </router-link>
       <a class="v-ripple flex content-center menu-item" v-else :href="item.url" v-bind="props.action"
          :id="item.key" @click="onItem(item)">
-        <span :class="item.icon"></span><span>{{ item.label }}</span>
+        <span :class="item.icon"></span>
+        <prime-overlay-badge v-if="root && item.badge" :value="getBadgeValue(item.badge.value)"
+                             :severity="item.badge.severity">
+          <span>{{ item.label }}</span>
+        </prime-overlay-badge>
+        <span v-else>{{ item.label }}</span>
         <span class="ml-auto border-1 surface-border border-round surface-100 text-xs p-1"
               v-if="item.shortcut">{{ item.shortcut }}</span>
         <i v-if="hasSubmenu"
@@ -65,11 +87,13 @@
 <script>
 import PrimeMenubar from 'primevue/menubar';
 import PrimeButton from 'primevue/button';
+import PrimeOverlayBadge from 'primevue/overlaybadge';
 import TieredMenu from 'primevue/tieredmenu';
+import {toValue} from 'vue';
 
 export default {
   name:       'MenuBar',
-  components: {PrimeMenubar, PrimeButton, TieredMenu},
+  components: {PrimeMenubar, PrimeButton, PrimeOverlayBadge, TieredMenu},
   filters:    {},
   mixins:     [],
   model:      {},
@@ -89,7 +113,7 @@ export default {
       }
     },
     elements:         {
-      // Elements of the menu bar. Contains different types of elements
+      // Elements of the menu bar. Top-level items can define badge: {value: refOrGetter, severity?: PrimeVue severity}.
       type:    Array,
       default: function () {
         return [];
@@ -146,6 +170,15 @@ export default {
   created:    function () {
   },
   methods:    {
+    /**
+     * Resolves a badge value from a plain value, ref or getter.
+     *
+     * @param {*} value The badge value to resolve
+     * @returns {*} The resolved badge value
+     */
+    getBadgeValue(value) {
+      return toValue(value);
+    },
     /**
      * Redirects the user to the logout page.
      *
