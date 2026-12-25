@@ -73,6 +73,8 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@babel/core": "8.1.9",
+    "@babel/preset-env": "8.1.5",
     "@fortawesome/fontawesome-svg-core": "7.3.1",
     "@fortawesome/free-brands-svg-icons": "7.3.1",
     "@fortawesome/free-regular-svg-icons": "7.3.1",
@@ -86,6 +88,7 @@
     "@sentry/webpack-plugin": "11.29.0",
     "@tailwindcss/postcss": "4.3.5",
     "autoprefixer": "10.7.1",
+    "babel-loader": "10.1.1",
     "css-loader": "7.1.5",
     "dotenv": "18.0.10",
     "dotenv-webpack": "10.0.0",

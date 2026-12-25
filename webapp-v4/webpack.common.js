@@ -17,9 +17,22 @@ module.exports = {
     path    : path.resolve(__dirname, '..', 'editor', 'public', 'js', 'test'),
     allowOutside: [path.resolve(__dirname, '..', 'editor', 'public', 'html')]
   },
+  target : ['web', 'es2019'],
   mode   : 'development',
   module : {
     rules: [
+      {
+        test: /\.[cm]?js$/,
+        use : {
+          loader: 'babel-loader',
+          options: {
+            presets: [[require.resolve('@babel/preset-env'), {
+              targets: {chrome: '70'},
+              modules: false
+            }]]
+          }
+        }
+      },
       {
         test  : /\.vue$/,
         loader: 'vue-loader'
