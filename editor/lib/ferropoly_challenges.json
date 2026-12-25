@@ -1,87 +1,7 @@
 [
   {
-    "title": "Auf dem Fahrersitz eines Postautos",
-    "description": "<p>Schiesst ein Foto von einem Teammitglied auf dem <strong>Fahrersitz eines Postautos</strong>.</p><ul><li>Fragt die Chauffeurin oder den Chauffeur an einer Endhaltestelle freundlich um Erlaubnis.</li><li>Das Fahrzeug muss selbstverständlich stillstehen und darf nicht behindert werden.</li></ul>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": true,
-      "text": false
-    }
-  },
-  {
-    "title": "Haltestellendurchsage im Zug oder Bus",
-    "description": "<p>Überzeugt das Zug- oder Buspersonal, dass eines eurer Teammitglieder eine <strong>offizielle Haltestellendurchsage</strong> über das Mikrofon machen darf.</p><p>Ruft die Spielleitung kurz vor der Durchsage an, damit sie live mithören kann!</p>",
-    "proof": {
-      "picture": false,
-      "video": true,
-      "call": false,
-      "text": true
-    }
-  },
-  {
-    "title": "Selfie mit dem Zugpersonal",
-    "description": "<p>Macht ein freundliches <strong>Gruppenselfie zusammen mit einer Zugbegleiterin, einem Zugbegleiter oder einem Lokführer</strong>.</p><p><em>Hinweis:</em> Achtet darauf, dass die Person mit dem Foto einverstanden ist und nicht im Stress steht.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": true,
-      "text": true
-    }
-  },
-  {
-    "title": "Das legendäre Dreiklanghorn live",
-    "description": "<p>Lasst die Spielleitung per Telefon das berühmte <strong>Dreiklanghorn (Cis-E-A) eines Postautos</strong> live mithören.</p><p>Findet eine Bergpoststrasse oder fragt an einer Endhaltestelle ganz nett nach einer kurzen Demonstration.</p>",
-    "proof": {
-      "picture": false,
-      "video": true,
-      "call": false,
-      "text": true
-    }
-  },
-  {
-    "title": "Punktgenau vor der SBB-Bahnhofsuhr",
-    "description": "<p>Fotografiert euer ganzes Team vor einer klassischen <strong>SBB-Bahnhofsuhr</strong> exakt in dem Moment, in dem die rote Sekundenkelle oben auf der <strong>12</strong> pausiert.</p><p>Der Minutenzeiger muss klar erkennbar sein.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": true,
-      "text": true
-    }
-  },
-  {
-    "title": "Kaffeepause im Speisewagen",
-    "description": "<p>Besucht ein <strong>SBB-Restaurant (Speisewagen)</strong> oder ein Bistro in einem Zug und stosst dort gemeinsam mit einem Getränk an.</p><p>Schickt ein Foto, auf dem sowohl die Getränke als auch das typische Speisewagen-Ambiente gut sichtbar sind.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": false,
-      "text": false
-    }
-  },
-  {
-    "title": "Autogramm vom Chauffeur",
-    "description": "<p>Sammelt ein <strong>Autogramm einer Buschauffeurin, eines Tramfahrers oder einer Lokführerin</strong> auf einem Stück Papier, einem Fahrplan oder einem Quittungsbeleg.</p><p>Zusätzlich soll darauf die aktuelle <strong>Linien- oder Zugnummer</strong> stehen.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": true,
-      "text": true
-    }
-  },
-  {
-    "title": "Ahoi! Unterwegs auf dem Wasser",
-    "description": "<p>Besteigt ein <strong>Kursschiff oder eine Fähre</strong> des öffentlichen Verkehrs und macht ein Foto auf dem Aussendeck mit Blick aufs Wasser.</p><p>Nennt dazu per Text den Namen des Schiffes und des Gewässers.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": false,
-      "text": true
-    }
-  },
-  {
     "title": "Hoch hinaus mit Bahn oder Seilbahn",
-    "description": "<p>Fahrt mit einer <strong>Zahnradbahn, Standseilbahn oder Luftseilbahn</strong>, die im ÖV-Netz verkehrt.</p><p>Schickt ein Foto aus der Kabine oder dem Wagen mit Sicht auf die Strecke oder das Panorama.</p>",
+    "description": "<p>Fahrt mit einer <strong>Zahnradbahn, Standseilbahn oder Luftseilbahn</strong> und fotografiert aus dem Wagen oder der Kabine die Strecke oder das Panorama.</p><p>Ruft die Spielleitung an und berichtet von der Aussicht. Nennt im Text die Start- und Zielstation.</p>",
     "proof": {
       "picture": true,
       "video": false,
@@ -90,8 +10,8 @@
     }
   },
   {
-    "title": "Über die Kantonsgrenze im ÖV",
-    "description": "<p>Überquert innerhalb dieser Stunde mindestens <strong>eine Kantonsgrenze</strong> mit einem öffentlichen Verkehrsmittel.</p><p>Schickt ein Foto von einer Bahnhofstafel im Startkanton und einer im Zielkanton (oder eine Fotocollage) und nennt beide Kantone im Text.</p>",
+    "title": "Velo-Abteil-Check",
+    "description": "<p>Posiert im <strong>Velo-Abteil</strong> eines Zuges für ein Foto, als würdet ihr in die Pedale treten. Haltet den Zugang frei und gebt eurer Etappe im Text einen Namen.</p>",
     "proof": {
       "picture": true,
       "video": false,
@@ -100,68 +20,18 @@
     }
   },
   {
-    "title": "Im Doppeldecker ganz vorne",
-    "description": "<p>Ergattert die vordersten Plätze im <strong>Oberdeck eines Doppelstockzuges</strong> (oder in der ersten Reihe eines Panorama-Wagens) und macht ein Foto mit Blick durch die Frontscheibe bzw. nach vorne.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": true,
-      "text": false
-    }
-  },
-  {
-    "title": "Der kurioseste Ortsname",
-    "description": "<p>Fahrt an einen Bahnhof oder eine Haltestelle mit einem <strong>lustigen, ungewöhnlichen oder besonders langen Namen</strong>.</p><p>Fotografiert euch vor dem Haltestellenschild und erklärt kurz per Text, was der Name bedeuten könnte (echt oder kreativ erfunden).</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": false,
-      "text": true
-    }
-  },
-  {
-    "title": "Ständchen am Bahnhof",
-    "description": "<p>Singt gemeinsam ein kurzes <strong>Schweizer Volkslied oder ein Lied über Züge/Reisen</strong> (mindestens 20 Sekunden) auf einem Bahnhofplatz oder Perron.</p><p>Ruft die Spielleitung an und gebt euer Bestes live am Telefon!</p>",
+    "title": "Spontanes Bahnhofsquiz",
+    "description": "<p>Ruft die Spielleitung für ein <strong>Blitzquiz mit drei Fragen</strong> zum Schweizer ÖV und zur Geografie an. Antwortet ohne Hilfsmittel.</p><p>Filmt nach dem Anruf, wie ihr eure kniffligste Frage aus dem Gedächtnis beantwortet, und reicht die drei Antworten als Text ein.</p>",
     "proof": {
       "picture": false,
       "video": true,
       "call": true,
       "text": true
-    }
-  },
-  {
-    "title": "Ferropoly-Gedicht aus dem Zug",
-    "description": "<p>Dichtet während der Fahrt einen <strong>Vierzeiler</strong>, in dem folgende Wörter vorkommen:</p><ul><li><em>Perron</em></li><li><em>Verspätung</em></li><li><em>Generalabonnement</em> (oder <em>GA</em>)</li><li>Euer aktueller Zielort</li></ul><p>Sendet das Gedicht per Text ein.</p>",
-    "proof": {
-      "picture": false,
-      "video": true,
-      "call": false,
-      "text": true
-    }
-  },
-  {
-    "title": "Drei verschiedene Verkehrsmittel in einer Stunde",
-    "description": "<p>Benutzt innerhalb dieser Challenge-Stunde <strong>drei unterschiedliche ÖV-Typen</strong> (z.B. Zug, Bus/Postauto, Tram, Schiff, Seilbahn).</p><p>Dokumentiert die letzte Fahrt mit einem Foto und listet alle drei Verbindungen inkl. Liniennummern im Text auf.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": true,
-      "text": true
-    }
-  },
-  {
-    "title": "Fremde Hilfe: Ein Gruss an die Spielleitung",
-    "description": "<p>Findet eine freundliche Mitreisende oder einen freundlichen Mitreisenden, die/der der Spielleitung am Telefon <strong>einen kurzen Gruss ausrichtet</strong> und euren Teamnamen nennt.</p><p>Ruft dazu einfach die Spielleitung an.</p>",
-    "proof": {
-      "picture": false,
-      "video": true,
-      "call": false,
-      "text": false
     }
   },
   {
     "title": "Höhenmeter-Check am Bahnhof",
-    "description": "<p>Findet eine <strong>Höhenangabe (m ü. M.)</strong> an einem Bahnhofsgebäude (meist auf einer blauen oder weissen Metalltafel).</p><p>Macht ein Foto davon und schreibt per Text, wie viele Höhenmeter euch noch bis zum Gipfel der Dufourspitze (4634 m) fehlen.</p>",
+    "description": "<p>Fotografiert eine <strong>Höhenangabe (m ü. M.)</strong> an einem Bahnhof. Schreibt in den Text, wie viele Höhenmeter bis zur Dufourspitze (4634 m) fehlen. Nennt der Spielleitung am Telefon den Bahnhof und die Höhe auf der Tafel.</p>",
     "proof": {
       "picture": true,
       "video": false,
@@ -170,8 +40,18 @@
     }
   },
   {
-    "title": "Kreative Pose im Wartehäuschen",
-    "description": "<p>Stellt in einem <strong>Bus- oder Bahn-Wartehäuschen</strong> eine bekannte Filmszene oder ein dramatisches «Wir-haben-den-Zug-verpasst»-Tableau nach.</p><p>Je theatralischer der Gesichtsausdruck, desto besser!</p>",
+    "title": "Promotion zum Doktor der Zugluft",
+    "description": "<p>Ruft die Spielleitung an und verteidigt in zwei Sätzen eure erfundene Doktorarbeit darüber, weshalb Zugluft auch im Bus vorkommt.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": true,
+      "text": false
+    }
+  },
+  {
+    "title": "Historisches Eisenbahn-Relikt",
+    "description": "<p>Findet etwas <strong>Historisches rund um den ÖV</strong>: eine alte Dampflok, ein historisches Signal, ein altes Bahnhofsgebäude mit Jahreszahl oder eine Gedenktafel.</p><p>Macht ein Foto davon und schreibt die Jahreszahl oder ein kurzes Detail dazu.</p>",
     "proof": {
       "picture": true,
       "video": false,
@@ -180,8 +60,58 @@
     }
   },
   {
-    "title": "Der kleinste Bahnhof weit und breit",
-    "description": "<p>Steigt an einer <strong>Haltestelle auf Verlangen</strong> aus und macht ein Foto von euch neben dem Haltewunsch-Knopf oder dem kleinen Haltestellenschild.</p><p><em>Tipp:</em> Prüft vorher den Fahrplan, damit ihr nicht eine Stunde dort feststeckt!</p>",
+    "title": "Designerbank mit eingebauter Ungeduld",
+    "description": "<p>Zeichnet eine <strong>Bahnhofsbank, die niemanden zum Verweilen verleitet</strong>. Beschriftet drei unbequeme Details als Designvorteile und fotografiert die Skizze.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Sektor-Alphabet",
+    "description": "<p>Formt mit euren Körpern den Buchstaben einer <strong>Sektortafel (A, B, C oder D)</strong> nach. Die Tafel und eure Pose müssen auf dem Foto klar erkennbar sein. Nennt im Text Bahnhof, Gleis und Sektor.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Auf dem Fahrersitz eines Postautos",
+    "description": "<p>Schiesst ein Foto von einem Teammitglied auf dem <strong>Fahrersitz eines Postautos</strong>.</p><ul><li>Fragt die Chauffeurin oder den Chauffeur an einer Endhaltestelle freundlich um Erlaubnis.</li><li>Das Fahrzeug muss stillstehen und der Betrieb darf nicht behindert werden.</li></ul><p>Ruft danach die Spielleitung an und nennt die Linie und die Endhaltestelle.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": false
+    }
+  },
+  {
+    "title": "Tauschgeschäft am Bahnhof",
+    "description": "<p>Tauscht einen kleinen Alltagsgegenstand gegen etwas <strong>Grösseres oder Lustigeres</strong> ein.</p><p>Fotografiert das Ergebnis und erzählt der Spielleitung am Telefon, wie der Tausch zustande kam.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": false
+    }
+  },
+  {
+    "title": "Bahnhofskiosk-Rätsel",
+    "description": "<p>Sucht am Bahnhofskiosk ein Produkt, dessen Name mit dem <strong>Anfangsbuchstaben des Bahnhofs</strong> beginnt. Fotografiert das Produkt und nennt im Text Produkt und Bahnhof. Ruft die Spielleitung an und lasst sie das Produkt anhand eines Hinweises erraten.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": true
+    }
+  },
+  {
+    "title": "Autogramm vom Chauffeur",
+    "description": "<p>Bittet eine Person aus dem Fahrpersonal um ein <strong>Autogramm</strong> und um Erlaubnis, es zu fotografieren und einzureichen.</p><p>Fotografiert das Autogramm, nennt im Text die Linien- oder Zugnummer und erzählt der Spielleitung am Telefon, wo ihr das Autogramm bekommen habt.</p>",
     "proof": {
       "picture": true,
       "video": false,
@@ -200,18 +130,158 @@
     }
   },
   {
-    "title": "Tauschgeschäft am Bahnhof",
-    "description": "<p>Startet mit einem kleinen Alltagsgegenstand (z.B. Büroklammer, Kugelschreiber, Kaugummi) und versucht, ihn bei Passanten oder Reisenden gegen etwas <strong>Grösseres oder Lustigeres</strong> einzutauschen.</p><p>Fotografiert das Endergebnis und schildert kurz den Tauschverlauf.</p>",
+    "title": "Scheidung im Viererabteil",
+    "description": "<p>Spielt eine fiktive Trennung in zwei Sätzen: Im ersten geht es scheinbar ums Sorgerecht, im zweiten stellt sich heraus, dass beide bloss den Fensterplatz wollen. Filmt nur euer Team an einem ruhigen Ort.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Das Zug-WLAN ist gleich so weit",
+    "description": "<p>Zeichnet einen <strong>Ladebalken, der seit drei Kantonen bei 99 Prozent steht</strong>. Fotografiert die Skizze und reicht als Text die absurdeste Statusmeldung ein, die euch dazu einfällt.</p>",
     "proof": {
       "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Ferropoly-Gedicht aus dem Zug",
+    "description": "<p>Dichtet während der Fahrt einen <strong>Vierzeiler</strong> mit den Wörtern <em>Perron</em>, <em>Verspätung</em>, <em>Generalabonnement</em> (oder <em>GA</em>) und eurem Zielort.</p><p>Reicht das Gedicht als Text ein und filmt, wie ein Teammitglied es vorträgt.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Schienenersatzverkehr mit Schienenallergie",
+    "description": "<p>Schreibt einen <strong>Werbeslogan für einen fiktiven Ersatzbus</strong>, der das Fehlen von Schienen als Premiumleistung verkauft. Reicht den Slogan als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Die Obduktion des Reiseplans",
+    "description": "<p>Zeichnet einen fiktiven <strong>Reiseplan</strong> mit zwei Umstiegen und markiert, wo er endgültig verschieden ist. Fotografiert die Skizze und reicht als Text einen kurzen Obduktionsbericht mit der mutmasslichen Todesursache ein.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Die Steckdose im Sabbatical",
+    "description": "<p>Zeichnet eine <strong>Postkarte von einer Zugsteckdose</strong>, die sich vom Stromgeben erholt. Schreibt einen Gruss an die leeren Akkus darauf und fotografiert die Karte.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Grüsse aus dem Tunnel",
+    "description": "<p>Durchfahrt im ÖV einen <strong>mindestens einen Kilometer langen Tunnel</strong>. Fotografiert die Ein- oder Ausfahrt vom Fahrzeug aus und nennt im Text den Tunnel und seine ungefähre Länge. Ruft nach der Durchfahrt die Spielleitung an und nennt eure Verbindung.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": true
+    }
+  },
+  {
+    "title": "Amt für gefühlte Fahrzeit",
+    "description": "<p>Rechnet eine <strong>fiktive Zehn-Minuten-Fahrt in gefühlte Minuten</strong> um. Erfindet einen Zuschlag für jede Ansage mit «in Kürze». Reicht die Rechnung samt Begründung als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Die Platzreservierung für den Rucksack",
+    "description": "<p>Entwerft eine <strong>fiktive Einladung zur Preisverleihung</strong> für einen Rucksack, der sich für einen zahlenden Fahrgast hält. Fotografiert die Einladung und schreibt als Text den ersten Satz seiner Dankesrede.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Selfie mit dem Zugpersonal",
+    "description": "<p>Macht mit Einverständnis der Person ein <strong>Gruppenselfie mit einem Mitglied des Zugpersonals</strong>.</p><p>Ruft danach die Spielleitung an und erzählt, wie das Selfie zustande kam. Nennt im Text die Zugverbindung, aber keine Namen.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": true
+    }
+  },
+  {
+    "title": "Klimaanlage nach dem Zufallsprinzip",
+    "description": "<p>Filmt einen <strong>Wetterbericht für einen fiktiven Zugwagen</strong> mit zwei Klimazonen: Tiefkühlfach und Tropenhaus. Nehmt nur das berichtende Teammitglied an einem ruhigen Ort auf und reicht die Prognose für den Gang als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Der Bahnhof, der nur mittwochs existiert",
+    "description": "<p>Zeichnet eine Postkarte von einem Bahnhof, der von Donnerstag bis Dienstag ein Feld ist. Fotografiert die Karte und erklärt im Text, wohin der Zug am Freitag fährt.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Ein Grabstein für den Handy-Akku",
+    "description": "<p>Zeichnet einen <strong>Grabstein für einen leeren Handy-Akku</strong>, der bei der Suche nach dem nächsten Gleis sein Letztes gegeben hat. Schreibt eine Grabinschrift darauf und fotografiert die Zeichnung neben dem Handy.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Fremde Hilfe: Ein Gruss an die Spielleitung",
+    "description": "<p>Findet jemanden, der mit einer <strong>kurzen Videoaufnahme</strong> einverstanden ist. Nehmt auf, wie die Person euren Teamnamen nennt und die Spielleitung grüsst.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Die letzte Durchsage im Nachtbus",
+    "description": "<p>Erfindet eine Nachtbus-Durchsage in zwei Sätzen. Der erste kündigt die Endstation an, der zweite erklärt, weshalb sie für einen erfundenen Fahrgast eine schlechte Nachricht ist. Tragt beide Sätze der Spielleitung am Telefon vor.</p>",
+    "proof": {
+      "picture": false,
       "video": false,
       "call": true,
       "text": false
     }
   },
   {
-    "title": "Picknick auf dem Perron",
-    "description": "<p>Kauft euch an einem Bahnhofskiosk oder Lebensmittelladen ein kleines <strong>Reise-Picknick</strong> (mindestens zwei verschiedene Snacks) und inszeniert ein stilvolles «Gourmet-Dinner» auf einer Perronbank.</p>",
+    "title": "Der kurioseste Ortsname",
+    "description": "<p>Fahrt an einen Bahnhof oder eine Haltestelle mit einem <strong>lustigen, ungewöhnlichen oder besonders langen Namen</strong>.</p><p>Fotografiert euch vor dem Haltestellenschild und erklärt kurz per Text, was der Name bedeuten könnte (echt oder kreativ erfunden).</p>",
     "proof": {
       "picture": true,
       "video": false,
@@ -221,137 +291,17 @@
   },
   {
     "title": "Zungenbrecher-Challenge am Telefon",
-    "description": "<p>Ruft die Spielleitung an. Ein Teammitglied muss dreimal hintereinander fehlerfrei und zügig folgenden Satz aufsagen:</p><blockquote><strong>«Zwischen zwei Zwetschgenzweigen zwitschern zwei Zugbegleiter zwei Zugnummern.»</strong></blockquote>",
+    "description": "<p>Filmt ein Teammitglied dabei, wie es den folgenden Zungenbrecher dreimal zügig und fehlerfrei aufsagt:</p><blockquote><strong>«Zwischen zwei Zwetschgenzweigen zwitschern zwei Zugbegleiter zwei Zugnummern.»</strong></blockquote><p>Wiederholt den Versuch live am Telefon mit der Spielleitung. Schreibt dazu einen eigenen kurzen ÖV-Zungenbrecher.</p>",
     "proof": {
       "picture": false,
       "video": true,
-      "call": true,
-      "text": true
-    }
-  },
-  {
-    "title": "Sektor-Alphabet",
-    "description": "<p>Stellt euch unter einer <strong>Sektor-Anzeige (A, B, C oder D)</strong> auf einem Perron auf und formt mit euren Körpern genau diesen Buchstaben nach.</p><p>Die Sektor-Tafel muss auf dem Foto deutlich lesbar sein.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": false,
-      "text": true
-    }
-  },
-  {
-    "title": "Im Familienwagen auf der Rutschbahn",
-    "description": "<p>Findet einen <strong>SBB-Familienwagen (IC2000)</strong> mit Spielbereich im Oberdeck und fotografiert ein Teammitglied auf oder neben der Rutschbahn.</p><p><em>Wichtig:</em> Kinder haben natürlich jederzeit Vortritt!</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": true,
-      "text": true
-    }
-  },
-  {
-    "title": "Sprachgrenzen-Gruss",
-    "description": "<p>Überquert eine <strong>Sprachgrenze</strong> (oder findet eine zweisprachige Bahnhofstafel, z.B. Biel/Bienne, Fribourg/Freiburg) und sendet ein Foto davon.</p><p>Schreibt der Spielleitung dazu einen kurzen Gruss in der jeweils anderen Landessprache.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": false,
-      "text": false
-    }
-  },
-  {
-    "title": "Die Abfahrtstafel im Fokus",
-    "description": "<p>Sucht eine grosse <strong>digitale Abfahrtstafel (General-Anzeiger)</strong> an einem Bahnhof, auf der mindestens 8 verschiedene Verbindungen angezeigt werden.</p><p>Macht ein Foto davor und nennt per Text den Zug mit dem weitesten Zielort auf der Tafel.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": true,
-      "text": true
-    }
-  },
-  {
-    "title": "Wagenklasse der Herzen",
-    "description": "<p>Fotografiert eine <strong>gelbe 1.-Klasse-Markierung</strong> (aussen am Zug oder auf dem Perron) und posiert daneben so vornehm und aristokratisch wie möglich – natürlich ohne gültiges Billett in die 1. Klasse einzusteigen!</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": false,
-      "text": true
-    }
-  },
-  {
-    "title": "Live-Reportage aus dem ÖV",
-    "description": "<p>Ruft die Spielleitung an und liefert eine <strong>30-sekündige Live-Sportreportage</strong> über das aktuelle Geschehen an eurem Bahnhof oder in eurem Fahrzeug (z.B. Ein- und Aussteigen, Zugseinfahrt, Sprint aufs Perron).</p>",
-    "proof": {
-      "picture": false,
-      "video": true,
-      "call": true,
-      "text": true
-    }
-  },
-  {
-    "title": "Historisches Eisenbahn-Relikt",
-    "description": "<p>Findet etwas <strong>Historisches rund um den ÖV</strong>: eine alte Dampflok, ein historisches Signal, ein altes Bahnhofsgebäude mit Jahreszahl oder eine Gedenktafel.</p><p>Macht ein Foto davon und schreibt die Jahreszahl oder ein kurzes Detail dazu.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": false,
-      "text": true
-    }
-  },
-  {
-    "title": "Pünktlichkeits-Orakel",
-    "description": "<p>Wählt euren nächsten Zug oder Bus und schätzt vor der Abfahrt die <strong>exakte Ankunftszeit am Zielort auf die Sekunde genau</strong>.</p><p>Ruft die Spielleitung kurz vor der Einfahrt an und zählt live die Sekunden bis zum vollständigen Stillstand mit!</p>",
-    "proof": {
-      "picture": false,
-      "video": true,
-      "call": true,
-      "text": false
-    }
-  },
-  {
-    "title": "Velo-Abteil-Check",
-    "description": "<p>Sucht das <strong>Velo-Abteil</strong> in einem Zug und macht ein kreatives Foto, auf dem ihr so tut, als würdet ihr ohne Fahrrad in die Pedale treten (Tour-de-Suisse-Style).</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": false,
-      "text": true
-    }
-  },
-  {
-    "title": "Bahnhofskiosk-Rätsel",
-    "description": "<p>Geht an einen Bahnhofskiosk oder in einen Bahnhofsshop und sucht ein Produkt, dessen Name mit dem <strong>Anfangsbuchstaben eures aktuellen Bahnhofs</strong> beginnt.</p><p>Macht ein Foto von euch mit dem Produkt (kaufen ist optional).</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": true,
-      "text": true
-    }
-  },
-  {
-    "title": "Piktogramm-Pantomime",
-    "description": "<p>Sucht im Zug oder am Bahnhof ein <strong>ungewöhnliches oder lustiges Piktogramm</strong> (z.B. Ruhezone, Notbremse, Hund, Ski, Kinderwagen) und imitiert genau diese Darstellung direkt daneben auf einem Foto.</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
-      "call": false,
-      "text": true
-    }
-  },
-  {
-    "title": "Grüsse aus dem Tunnel",
-    "description": "<p>Durchfahrt einen <strong>Eisenbahn- oder Strassentunnel</strong>, der mindestens 1 Kilometer lang ist.</p><p>Schickt per Text den Namen des Tunnels, dessen ungefähre Länge und ein Foto der Tunneleinfahrt oder -ausfahrt (aus dem Fenster).</p>",
-    "proof": {
-      "picture": true,
-      "video": false,
       "call": true,
       "text": true
     }
   },
   {
     "title": "Tram- oder Bus-Farbenjagd",
-    "description": "<p>Fotografiert ein öffentliches Verkehrsmittel, das <strong>weder rot-weiss (SBB) noch postgelb</strong> ist, sondern eine markante regionale Verkehrsbetrieb-Farbe trägt (z.B. blau, grün, orange).</p><p>Nennt das Verkehrsunternehmen im Text.</p>",
+    "description": "<p>Fotografiert ein Tram oder einen Bus in einer <strong>markanten regionalen Farbe</strong>, etwa Blau, Grün oder Orange. Das Logo oder der Name des Verkehrsunternehmens soll auf dem Foto erkennbar sein.</p>",
     "proof": {
       "picture": true,
       "video": false,
@@ -360,18 +310,88 @@
     }
   },
   {
-    "title": "Spontanes Bahnhofsquiz",
-    "description": "<p>Ruft die Spielleitung an und stellt euch einem <strong>Blitz-Quiz mit 3 Fragen</strong> rund um den Schweizer ÖV und Geografie.</p><p>Es gelten keine Hilfsmittel wie Google oder SBB-App – nur euer Teamwissen!</p>",
+    "title": "Der Sensenmann hat ein GA",
+    "description": "<p>Spielt einen <strong>fiktiven Dialog</strong> zwischen dem Sensenmann und einem Fahrgast, dessen Zeit abgelaufen ist – laut Fahrplan jedenfalls. Filmt die Szene abseits der Laufwege, ohne Requisiten und ohne Unbeteiligte im Bild.</p>",
     "proof": {
       "picture": false,
       "video": true,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Pünktlichkeits-Orakel",
+    "description": "<p>Filmt vor der Abfahrt eure <strong>Prognose der Ankunftszeit auf die Sekunde genau</strong>. Ruft kurz vor der Ankunft die Spielleitung an und meldet, wann der Zug oder Bus am Zielort zum Stillstand kommt.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": true,
+      "text": false
+    }
+  },
+  {
+    "title": "Der Regenschirm mit Halbtax",
+    "description": "<p>Verfasst ein <strong>fiktives Tarifmerkblatt für Regenschirme</strong>: geschlossen zum halben Preis, tropfend mit Seezuschlag. Erfindet eine weitere Tarifregel und lest sie der Spielleitung am Telefon vor.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": true,
+      "text": false
+    }
+  },
+  {
+    "title": "Die letzte Fahrt ins Jenseits",
+    "description": "<p>Entwerft einen <strong>fiktiven Fahrplan fürs Jenseits</strong> mit drei Haltestellen, etwa «Fegefeuer, Umstieg auf eigene Verantwortung». Reicht ihn als Text ein und ruft die Spielleitung an, um ihr die absurdeste Tarifregel eurer Linie vorzulesen.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
       "call": true,
       "text": true
     }
   },
   {
-    "title": "Fünf-Sterne-Bewertung für eine Haltestelle",
-    "description": "<p>Schreibt eine humorvolle <strong>Restaurant- oder Hotel-Kritik (mindestens 3 Sätze)</strong> für die unspektakulärste Haltestelle, an der ihr gerade vorbeikommt oder aussteigt.</p><p>Bewertet Ambiente, Sitzkomfort und Aussicht auf einer Skala von 1 bis 5 Sternen.</p>",
+    "title": "Das Verhör der dritten Minute",
+    "description": "<p>Spielt ein Verhör, in dem die dritte Verspätungsminute behauptet, zur Tatzeit erst die zweite gewesen zu sein. Filmt nur euer Team an einem ruhigen Ort.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Der knappe Anschluss",
+    "description": "<p>Dokumentiert einen Umstieg mit weniger als fünf Minuten Umsteigezeit, ohne zu rennen. Macht ein <strong>«Geschafft!»-Foto</strong> im Anschlussfahrzeug und nennt im Text Ankunfts- und Abfahrtszeit sowie die beiden Gleise oder Haltestellen. Ruft nach dem Umstieg die Spielleitung an und nennt den Umsteigeort.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": true
+    }
+  },
+  {
+    "title": "Das Fundbüro der verlorenen Hoffnungen",
+    "description": "<p>Schreibt eine <strong>fiktive Fundmeldung</strong> für drei Dinge, die auf einer ÖV-Reise verloren gingen, aber in kein echtes Fundbüro passen: etwa die Hoffnung auf einen Sitzplatz. Gebt für jeden Fund den Ort und ein Erkennungsmerkmal an. Reicht die Meldung als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Der Panoramaexpress im Nebel",
+    "description": "<p>Schreibt einen <strong>Reiseprospekt für eine Fahrt ohne Aussicht</strong>. Verkauft die fehlende Sicht als exklusives Erlebnis und verspricht zwei Sehenswürdigkeiten, die garantiert unsichtbar bleiben. Reicht den Prospekt als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Über die Kantonsgrenze im ÖV",
+    "description": "<p>Überquert innerhalb dieser Stunde mindestens <strong>eine Kantonsgrenze</strong> mit einem öffentlichen Verkehrsmittel.</p><p>Schickt ein Foto von einer Bahnhofstafel im Startkanton und einer im Zielkanton (oder eine Fotocollage) und nennt beide Kantone im Text.</p>",
     "proof": {
       "picture": true,
       "video": false,
@@ -380,8 +400,8 @@
     }
   },
   {
-    "title": "Der perfekte Anschluss-Sprint",
-    "description": "<p>Dokumentiert einen knappen Umstieg (unter 5 Minuten Umsteigezeit) mit einem <strong>«Geschafft!»-Siegerfoto</strong> im neuen Fahrzeug.</p><p>Nennt per Text die Ankunfts- und Abfahrtszeit sowie die beiden Perron- oder Haltestellennummern.</p>",
+    "title": "Punktgenau vor der SBB-Bahnhofsuhr",
+    "description": "<p>Fotografiert euer Team vor einer <strong>SBB-Bahnhofsuhr</strong>, während die rote Sekundenkelle auf der <strong>12</strong> pausiert. Der Minutenzeiger muss erkennbar sein.</p><p>Ruft die Spielleitung vor dem Versuch an und meldet im Text den Bahnhof und die Uhrzeit auf dem Foto.</p>",
     "proof": {
       "picture": true,
       "video": false,
@@ -391,11 +411,441 @@
   },
   {
     "title": "Blick ins Cockpit (von aussen)",
-    "description": "<p>Macht ein Foto von euch direkt vor der <strong>Front einer Lokomotive, eines Triebzuges oder eines Trams</strong> an einem Kopfbahnhof oder einer Endhaltestelle.</p><p><em>Sicherheit geht vor:</em> Bleibt selbstverständlich stets hinter der weissen Sicherheitslinie!</p>",
+    "description": "<p>Macht vom öffentlich zugänglichen Bereich aus ein Foto von euch mit der <strong>Front einer Lokomotive, eines Triebzuges oder eines Trams</strong> im Hintergrund. Bleibt hinter der Sicherheitslinie und nennt im Text den Standort und die Fahrzeugart.</p>",
     "proof": {
       "picture": true,
       "video": false,
       "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Die Beerdigung der freien Platzwahl",
+    "description": "<p>Haltet eine <strong>kurze Grabrede auf die freie Platzwahl</strong>, die zu Stosszeiten regelmässig dahinscheidet. Filmt nur das vortragende Teammitglied an einem ruhigen Ort und reicht den besten Satz als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Das Testament des Kiosk-Gipfelis",
+    "description": "<p>Schreibt das <strong>Testament eines Gipfelis</strong>, das die Fahrt nicht überleben wird. Verteilt darin seine Krümel an drei möglichst ungeeignete Erben.</p><p>Reicht das Testament als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Sprachgrenzen-Gruss",
+    "description": "<p>Findet eine <strong>zweisprachige Bahnhofstafel</strong>, etwa Biel/Bienne oder Fribourg/Freiburg. Schreibt einen kurzen Gruss in der jeweils anderen Landessprache auf ein Blatt und haltet es so ins Bild, dass Gruss und Bahnhofstafel auf demselben Foto lesbar sind.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Ein Tunnel wird befördert",
+    "description": "<p>Schreibt eine Personalmitteilung: Ein Tunnel wird zur Brücke befördert, darf aber vorerst nicht ans Tageslicht. Erfindet eine Auflage für seine Probezeit und reicht die Mitteilung als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Der kleinste Bahnhof weit und breit",
+    "description": "<p>Steigt an einer <strong>Haltestelle auf Verlangen</strong> aus und fotografiert euch neben dem Haltestellenschild. Nennt im Text die Haltestelle und die nächste Abfahrt. Ruft die Spielleitung an und berichtet, wie ihr den Halt angefordert habt.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": true
+    }
+  },
+  {
+    "title": "Picknick auf dem Perron",
+    "description": "<p>Inszeniert mit mindestens zwei verschiedenen Snacks ein <strong>Reise-Picknick</strong> auf einer freien Perronbank. Reicht ein Foto und eine kurze Menükarte als Text ein.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Piktogramm-Pantomime",
+    "description": "<p>Sucht ein <strong>Piktogramm</strong> im Zug oder am Bahnhof und stellt es für ein Foto nach, ohne Einrichtungen zu betätigen. Erklärt im Text, was das Zeichen bedeutet.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Schalter für nicht gestellte Fragen",
+    "description": "<p>Schreibt einen Dialog in vier Zeilen für einen fiktiven Bahnhofsschalter. Der Fahrgast stellt keine Frage und wird trotzdem an den Schalter für falsche Antworten verwiesen. Reicht den Dialog als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Das Tram mit eingebautem Heimweh",
+    "description": "<p>Zeichnet einen Linienplan für ein Tram, das nach jeder Haltestelle wieder ins Depot zurückwill. Fotografiert den Plan und reicht als Text das Motto der Linie ein.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Der Billettautomat im Bewerbungsgespräch",
+    "description": "<p>Spielt ein <strong>Bewerbungsgespräch mit einem erfundenen Billettautomaten</strong>. Seine grösste Stärke: Für jede Antwort hat er drei Untermenüs. Filmt den Dialog nur mit eurem Team an einem ruhigen Ort.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Museum für historische Verspätungsminuten",
+    "description": "<p>Gestaltet ein <strong>Museumsschild für eine erfundene Verspätungsminute</strong>. Gebt ihr eine Inventarnummer und erklärt auf dem Schild, weshalb ihr acht weitere Minuten gefolgt sind. Fotografiert das Schild.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Neutralitätsabkommen zweier Klappsitze",
+    "description": "<p>Schreibt drei Vertragsartikel für zwei fiktive Klappsitze, die sich gegenseitig das Einklappen garantieren. Reicht den Vertrag als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Reisepass für einen einzelnen Krümel",
+    "description": "<p>Zeichnet einen fiktiven Reisepass für einen Gipfelikrümel. Vermerkt als unverwechselbares Merkmal, welcher Teil von ihm fehlt. Fotografiert den Pass samt Krümel.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Kreative Pose im Wartehäuschen",
+    "description": "<p>Stellt in einem <strong>Wartehäuschen</strong> eine Filmszene oder einen dramatisch verpassten Anschluss nach. Reicht ein Foto und einen passenden Filmtitel oder Bildtext ein.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Haltestellendurchsage im Zug oder Bus",
+    "description": "<p>Fragt das Zug- oder Buspersonal, ob ein Teammitglied eine <strong>Haltestellendurchsage</strong> machen darf. Filmt die Durchsage mit Erlaubnis des Personals, ohne andere Fahrgäste aufzunehmen.</p><p>Nennt im Text die Linie und die angesagte Haltestelle.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Kundendienst für den Knopf ohne Wirkung",
+    "description": "<p>Erfindet eine <strong>Bedienungsanleitung für einen imaginären Knopf</strong>, der garantiert nichts tut. Ruft die Spielleitung an und erklärt ihr, wie man zwischen «nichts» und «gleich nichts» umschaltet.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": true,
+      "text": false
+    }
+  },
+  {
+    "title": "Gleis sieben beantragt eine Namensänderung",
+    "description": "<p>Schreibt einen Antrag, in dem Gleis sieben künftig «Ursula» heissen möchte. Begründet, weshalb Gleis acht schriftlich Einspruch erhebt. Reicht den Antrag als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Drei verschiedene Verkehrsmittel in einer Stunde",
+    "description": "<p>Benutzt innerhalb dieser Stunde <strong>drei unterschiedliche ÖV-Typen</strong>, etwa Zug, Bus und Tram.</p><p>Fotografiert die letzte Fahrt, listet alle drei Verbindungen im Text auf und meldet der Spielleitung telefonisch, wo ihr angekommen seid.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": true
+    }
+  },
+  {
+    "title": "Der Chor der ausgefallenen Züge",
+    "description": "<p>Filmt nur euer Team an einem ruhigen Ort: Eine Person dirigiert, alle anderen singen demonstrativ nicht. Reicht den Titel des ausgefallenen Lieds als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Ständchen am Bahnhof",
+    "description": "<p>Singt auf einem Bahnhofplatz gemeinsam mindestens 20 Sekunden lang ein <strong>Schweizer Volkslied oder ein Lied übers Reisen</strong>. Filmt euren Auftritt und nennt im Text das Lied und den Bahnhof.</p><p>Ruft die Spielleitung an und singt ihr den Refrain live vor.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": true,
+      "text": true
+    }
+  },
+  {
+    "title": "Wagenklasse der Herzen",
+    "description": "<p>Posiert möglichst vornehm neben einer <strong>gelben 1.-Klasse-Markierung</strong> und fotografiert die Szene vom Perron aus. Schreibt eine passende vornehme Bildlegende dazu.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Live-Reportage aus dem ÖV",
+    "description": "<p>Ruft die Spielleitung an und liefert eine <strong>30-sekündige Live-Sportreportage</strong> über das ÖV-Geschehen. Filmt dabei nur das kommentierende Teammitglied und reicht eine passende Schlagzeile als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": true,
+      "text": true
+    }
+  },
+  {
+    "title": "Nachruf auf den Filterkaffee",
+    "description": "<p>Widmet einem <strong>ausgetrunkenen Reisekaffee</strong> einen trockenen Nachruf. Fotografiert den leeren Becher und reicht den Nachruf als Text ein. Verratet darin, wie lange seine Wirkung hielt und wer jetzt eure Laune erben muss.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Das Halbtax fürs Erbe",
+    "description": "<p>Zeichnet ein fiktives Halbtax fürs Erbe: Die Familie zahlt die Hälfte, streitet aber doppelt so lange. Erfindet eine Tarifklausel und fotografiert die Karte mit der lesbaren Klausel.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Im Doppeldecker ganz vorne",
+    "description": "<p>Fotografiert von den vordersten frei zugänglichen Plätzen im <strong>Oberdeck eines Doppelstockzuges</strong> oder in einem Panoramawagen den Blick aus dem Fenster.</p><p>Ruft die Spielleitung an und nennt eure Verbindung.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": false
+    }
+  },
+  {
+    "title": "Drei Sterne fürs Zug-WC",
+    "description": "<p>Schreibt eine fiktive Drei-Sterne-Kritik für ein Zug-WC in genau zwei Sätzen. Beginnt mit einem ehrlichen Kompliment. Die Pointe muss erklären, wofür die anderen zwei Sterne draufgegangen sind. Reicht die Kritik als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Der kleinste Speisewagen der Welt",
+    "description": "<p>Spielt eine Restaurantszene, in der ein einziges Reiskorn als Drei-Gänge-Menü serviert wird. Filmt nur euer Team an einem ruhigen Ort und reicht die Menükarte als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Das Upgrade auf Stehkomfort Plus",
+    "description": "<p>Dreht einen <strong>Werbespot für einen imaginären Stehplatz</strong>. Preist zwei Nachteile als Extras an, etwa die eingebaute Gleichgewichtsschulung. Filmt nur euer Team an einem ruhigen Ort.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Die offizielle Einweihung eines Kommas",
+    "description": "<p>Schreibt einen fiktiven Fahrplansatz mit Komma auf ein Blatt. Filmt an einem ruhigen Ort, wie euer Team dem Komma feierlich für seinen Beitrag zum Umsteigen dankt.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Kaffeepause im Speisewagen",
+    "description": "<p>Besucht ein <strong>SBB-Restaurant (Speisewagen)</strong> oder ein Bistro in einem Zug und stosst dort gemeinsam mit einem Getränk an.</p><p>Schickt ein Foto, auf dem sowohl die Getränke als auch das typische Speisewagen-Ambiente gut sichtbar sind.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Das Ministerium für waagrechte Perrons",
+    "description": "<p>Verfasst einen amtlichen Bescheid, der einem fiktiven Perron das Liegen bewilligt, ihm aber das Herumliegen untersagt. Reicht den Bescheid als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Geschäftsbericht der Rolltreppe",
+    "description": "<p>Verfasst einen <strong>Mini-Geschäftsbericht einer fiktiven stillstehenden Rolltreppe</strong>. Erklärt in drei Sätzen, weshalb null beförderte Personen ein Rekordergebnis sind. Reicht den Bericht als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Das legendäre Dreiklanghorn live",
+    "description": "<p>Nehmt ein kurzes <strong>Video mit Ton vom Dreiklanghorn eines Postautos</strong> auf, wenn es auf einer Bergpoststrasse regulär ertönt.</p><p>Nennt im Text die Linie und den Streckenabschnitt.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Traueranzeige für den Anschluss",
+    "description": "<p>Verfasst eine <strong>Traueranzeige für einen fiktiven Anschluss</strong>, der nach kurzer Umsteigezeit von euch gegangen ist. Nennt den Bahnhof, die Hinterbliebenen und ihren letzten Wunsch.</p><p>Reicht die Anzeige als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Fünf-Sterne-Bewertung für eine Haltestelle",
+    "description": "<p>Fotografiert eine unspektakuläre <strong>Haltestelle</strong> und schreibt eine humorvolle Hotelkritik von mindestens drei Sätzen. Bewertet Ambiente, Sitzkomfort und Aussicht mit je einem bis fünf Sternen.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Ahoi! Unterwegs auf dem Wasser",
+    "description": "<p>Besteigt ein <strong>Kursschiff oder eine Fähre</strong> des öffentlichen Verkehrs und macht ein Foto auf dem Aussendeck mit Blick aufs Wasser.</p><p>Nennt dazu per Text den Namen des Schiffes und des Gewässers.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Fahrplan für einen Zug aus Pudding",
+    "description": "<p>Zeichnet einen Fahrplan mit drei Halten für einen Zug aus Pudding. Markiert, wo er planmässig ins Stocken gerät. Fotografiert den Fahrplan.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": false
+    }
+  },
+  {
+    "title": "Der letzte Wille eines Papierbilletts",
+    "description": "<p>Bastelt ein <strong>fiktives Papierbillett</strong>, das nach Ablauf seiner Gültigkeit als Lesezeichen weiterleben möchte. Fotografiert es bei seiner neuen Arbeit und schreibt dazu, in welchem Buch es auf keinen Fall enden wollte und warum.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Die Abfahrtstafel im Fokus",
+    "description": "<p>Fotografiert eine <strong>digitale Abfahrtstafel</strong> mit mindestens acht Verbindungen. Nennt im Text den eurer Meinung nach am weitesten entfernten Zielort. Ruft die Spielleitung an und lest die nächste angezeigte Abfahrt vor.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
+      "text": true
+    }
+  },
+  {
+    "title": "Die Berufung gegen den Montag",
+    "description": "<p>Ruft die Spielleitung an und tragt eine kurze Berufung im Namen eines Pendlerzugs vor, der künftig direkt von Sonntag nach Dienstag fahren möchte.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": true,
+      "text": false
+    }
+  },
+  {
+    "title": "Pressekonferenz zum Gleiswechsel",
+    "description": "<p>Spielt eine <strong>fiktive Pressekonferenz</strong>, in der ein Teammitglied einen Gleiswechsel als kostenloses Fitnessprogramm verteidigt. Filmt nur das Team abseits der Laufwege und reicht das beste Zitat als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": true,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Einfach oder retour?",
+    "description": "<p>Schreibt einen Zweizeiler für einen fiktiven Billettschalter. Die erste Zeile lautet «Einfach oder retour?» Die zweite erklärt, warum niemand daheim mit eurer Rückkehr rechnet. Reicht beide Zeilen als Text ein.</p>",
+    "proof": {
+      "picture": false,
+      "video": false,
+      "call": false,
+      "text": true
+    }
+  },
+  {
+    "title": "Im Familienwagen auf der Rutschbahn",
+    "description": "<p>Fotografiert ein Teammitglied neben der Rutschbahn in einem <strong>SBB-Familienwagen</strong>. Lasst Kindern den Vortritt und fotografiert keine anderen Fahrgäste.</p><p>Nennt im Text die Zugverbindung und beschreibt der Spielleitung am Telefon das Motiv des Spielbereichs.</p>",
+    "proof": {
+      "picture": true,
+      "video": false,
+      "call": true,
       "text": true
     }
   }
