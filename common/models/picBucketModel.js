@@ -6,6 +6,14 @@
  **/
 const mongoose        = require('mongoose');
 const logger          = require('../lib/logger').getLogger('picBucketModel');
+const picExifPositionSchema = new mongoose.Schema({
+  lat: Number,
+  lng: Number
+}, {_id: false});
+const picExifSchema = new mongoose.Schema({
+  captureDate: Date,
+  position:    picExifPositionSchema
+}, {_id: false});
 /**
  * The mongoose schema for a picture
  */
@@ -33,6 +41,7 @@ const picBucketSchema = mongoose.Schema({
   uploaded:         {type: Boolean, default: false},
   timestamp:        {type: Date, default: Date.now},
   lastModifiedDate: Date,
+  exif:             {type: picExifSchema, default: undefined, select: false},
   hidden:           {type: Boolean, default: false}
 });
 
@@ -72,10 +81,12 @@ async function save(pic) {
  * @param id
  * @returns {Promise<void>}
  */
-async function findPicById(id) {
-  return await Model
-    .findOne({_id: id})
-    .exec();
+async function findPicById(id, options = {}) {
+  const query = Model.findOne({_id: id});
+  if (options.includeExif) {
+    query.select('+exif');
+  }
+  return await query.exec();
 }
 
 /**
@@ -95,10 +106,12 @@ async function findPicByChallengeId(gameId, challengeId) {
  * @param filter
  * @returns {Promise<void>}
  */
-async function findPicsByFilter(filter) {
-  return await Model
-    .find(filter)
-    .exec();
+async function findPicsByFilter(filter, options = {}) {
+  const query = Model.find(filter);
+  if (options.includeExif) {
+    query.select('+exif');
+  }
+  return await query.exec();
 }
 
 /**
