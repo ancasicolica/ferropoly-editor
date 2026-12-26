@@ -33,7 +33,7 @@ import MenuBar from '../../common/components/MenuBar.vue'
 import AccountGoogle from './AccountGoogle.vue';
 import AccountMicrosoft from './AccountMicrosoft.vue';
 import AccountGeneral from './AccountGeneral.vue';
-import {get} from 'lodash';
+import get from 'lodash/get';
 import {getUserInfo} from '../adapters/userInfo';
 
 import PrimeButton from 'primevue/button';

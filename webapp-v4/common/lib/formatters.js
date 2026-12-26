@@ -1,5 +1,8 @@
 import {DateTime} from 'luxon';
-import {isNumber, find, toUpper, capitalize} from 'lodash';
+import isNumber from 'lodash/isNumber';
+import find from 'lodash/find';
+import toUpper from 'lodash/toUpper';
+import capitalize from 'lodash/capitalize';
 import mapData from '../../../common/lib/maps.json';
 import gameplayPresets from '../../../common/lib/gameplayPresets';
 

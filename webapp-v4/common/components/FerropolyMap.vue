@@ -10,16 +10,14 @@
 -->
 <template lang="pug">
   #map-root
-    #map
+    #map(ref="mapElement")
 
 </template>
 
 <script>
 
 import {WmsMapType} from '@googlemaps/ogc';
-import $ from 'jquery';
 import mapLoader from '../lib/googleLoader.js';
-import {assign} from 'lodash';
 import {setString, getItem} from '../lib/localStorage';
 
 const mapOptionsDefaults = {
@@ -76,7 +74,10 @@ export default {
    * When Map was mounted
    */
   async mounted() {
-    let self            = this;
+    let self = this;
+    self.mapElement = self.$refs.mapElement;
+    window.addEventListener('resize', self.resizeHandler);
+    self.resizeHandler();
     this.googleInstance = await mapLoader.getInstance();
 
     console.log('Google API loaded, creating map...', this.googleInstance);
@@ -89,13 +90,13 @@ export default {
                    this.googleInstance.MapTypeId.SATELLITE]
     };
 
-    let mapOptions = assign(mapOptionsDefaults, self.mapOptions);
+    let mapOptions = Object.assign(mapOptionsDefaults, self.mapOptions);
 
     if (!self.mapOptions.center) {
       self.mapOptions.center = mapOptionsDefaults.center;
     }
 
-    self.map = new this.googleInstance.Map(document.getElementById('map'), mapOptions);
+    self.map = new this.googleInstance.Map(self.mapElement, mapOptions);
 
     console.log('Map created', mapOptions, self.map);
 
@@ -129,13 +130,6 @@ export default {
     console.log('Google Map Initialized');
     self.$emit('map', self.map);
 
-  },
-  /**
-   * When Map was Created
-   */
-  created() {
-    window.addEventListener('resize', this.resizeHandler);
-    this.resizeHandler(null);
   },
   unmounted() {
     window.removeEventListener('resize', this.resizeHandler);
@@ -186,18 +180,19 @@ export default {
      */
     resizeHandler() {
       console.log('resize');
-      this.mapElement = $('#map');
-      let parentWidth = this.mapElement.parent().width();
+      const mapElement = this.mapElement;
+      const parentElement = mapElement?.parentElement;
 
-      let hDoc      = $(window).height();
-      let offsetMap = this.mapElement.offset();
-
-      if (this.mapElement && offsetMap) {
-        this.mapElement.height(hDoc - offsetMap.top - parseInt(this.ySizeReduction));
-        this.mapElement.width(parentWidth);
-      } else {
+      if (!mapElement || !parentElement) {
         console.log('Map not ready yet');
+        return;
       }
+
+      const parentWidth = parentElement.clientWidth;
+      const mapTop = mapElement.getBoundingClientRect().top + window.scrollY;
+      const height = Math.max(0, window.innerHeight - mapTop - parseInt(this.ySizeReduction, 10));
+      mapElement.style.height = `${height}px`;
+      mapElement.style.width = `${parentWidth}px`;
     }
   }
 }

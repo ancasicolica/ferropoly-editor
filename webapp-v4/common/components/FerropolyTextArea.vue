@@ -26,7 +26,8 @@
 </template>
 <script>
 import PrimeMessage from 'primevue/message';
-import {get, isObject} from 'lodash';
+import get from 'lodash/get';
+import isObject from 'lodash/isObject';
 import PrimeTextArea from 'primevue/textarea';
 
 export default {

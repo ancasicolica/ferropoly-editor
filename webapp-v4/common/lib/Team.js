@@ -4,7 +4,8 @@
  * Created: 22.03.2025
  **/
 import {DateTime} from 'luxon';
-import {get, isString} from 'lodash';
+import get from 'lodash/get';
+import isString from 'lodash/isString';
 
 function makeSureItsJsDate(date) {
   if (date instanceof DateTime) {

@@ -5,7 +5,8 @@
  **/
 
 import {onBeforeMount, ref} from 'vue';
-import {last, split} from 'lodash';
+import last from 'lodash/last';
+import split from 'lodash/split';
 
 export function gameIdExtractor() {
   const gameId = ref('');

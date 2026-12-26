@@ -16,7 +16,7 @@
 </template>
 <script>
 
-import {get} from 'lodash';
+import get from 'lodash/get';
 import FerroCard from './FerroCard.vue';
 export default {
   name      : 'AccountGoogle',

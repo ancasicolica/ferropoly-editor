@@ -5,7 +5,8 @@
  * Created: 12.08.21
  **/
 
-import {get, merge} from 'lodash';
+import get from 'lodash/get';
+import merge from 'lodash/merge';
 import EventEmitter from './eventEmitter';
 import mapLoader from './googleLoader';
 import {toRaw} from 'vue'

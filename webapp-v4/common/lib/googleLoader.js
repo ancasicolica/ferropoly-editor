@@ -5,7 +5,7 @@
  **/
 
 import {setOptions, importLibrary} from '@googlemaps/js-api-loader';
-import {merge} from 'lodash';
+import merge from 'lodash/merge';
 
 // Hell, yes, this is the API Key in code, git and everywhere... So far I was not able
 // to find a better solution, have to check this out. But don't be too happy about finding

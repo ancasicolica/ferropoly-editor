@@ -4,11 +4,9 @@
  * Created: 20.11.2026
  **/
 
-import lodash from 'lodash';
+import get from 'lodash/get';
 import {DateTime} from 'luxon';
 import {ChallengeContribution} from './ChallengeContribution.js';
-
-const {get} = lodash;
 
 class Challenge {
   constructor(challenge = {}) {

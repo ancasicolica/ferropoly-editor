@@ -2,7 +2,8 @@
  * Adapter to the user infp
  * 24.4.21 KC
  */
-import {get, isObject} from 'lodash';
+import get from 'lodash/get';
+import isObject from 'lodash/isObject';
 import axios from 'axios';
 
 /**

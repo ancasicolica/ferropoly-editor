@@ -3,7 +3,7 @@
  */
 
 import mapData from '../../../common/lib/maps.json';
-import {find} from 'lodash';
+import find from 'lodash/find';
 
 /**
  * Return all map types

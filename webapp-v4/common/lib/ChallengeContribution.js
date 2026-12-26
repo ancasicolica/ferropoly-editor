@@ -2,9 +2,7 @@
  * The contributions of a team to a challenge
  **/
 
-import lodash from 'lodash';
-
-const {get} = lodash;
+import get from 'lodash/get';
 
 class ChallengeContribution {
   constructor(contribution = {}) {

@@ -37,7 +37,8 @@
 <script>
 import PrimeMessage from 'primevue/message';
 import InputText from 'primevue/inputtext';
-import {get, isObject} from 'lodash';
+import get from 'lodash/get';
+import isObject from 'lodash/isObject';
 
 export default {
   name:       'FerropolyInputText',

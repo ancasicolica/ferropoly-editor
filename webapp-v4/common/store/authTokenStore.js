@@ -6,7 +6,7 @@
 
 import { defineStore } from 'pinia';
 import axios from 'axios';
-import { get } from 'lodash';
+import get from 'lodash/get';
 import { DateTime } from 'luxon';
 
 export const useAuthTokenStoreStore = defineStore('AuthTokenStore', {

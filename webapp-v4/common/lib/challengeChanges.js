@@ -1,7 +1,6 @@
 import {reactive} from 'vue';
-import lodash from 'lodash';
-
-const {cloneDeep, isEqual} = lodash;
+import cloneDeep from 'lodash/cloneDeep';
+import isEqual from 'lodash/isEqual';
 
 /**
  * Creates a tracker for detecting whether challenge objects have unsaved changes.

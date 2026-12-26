@@ -71,7 +71,7 @@
 <script setup>
 
 import axios from 'axios';
-import {get} from 'lodash';
+import get from 'lodash/get';
 import {onMounted, ref} from 'vue';
 import PrimeButton from 'primevue/button';
 import InputText from 'primevue/inputtext';

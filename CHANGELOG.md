@@ -2,6 +2,7 @@
 
 * Dependency updates
 * Babel integriert für mehr Rückwärtskompatibilität
+* JQuery entfernt
 
 ## v4.6.0 24.12.26 Preview
 * Challenges eingeführt, ist noch Testversion
