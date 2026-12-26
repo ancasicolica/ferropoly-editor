@@ -5,7 +5,7 @@
  */
 
 
-const needle   = require('needle');
+const httpClient = require('../fixtures/httpClient');
 const _        = require('lodash');
 const assert   = require('assert');
 const settings = require('../fixtures/settings');
@@ -19,15 +19,18 @@ module.exports = {
   },
   create  : function (session, options, callback) {
     console.log('crating pricelist...');
-    needle.post(settings.host.url + '/pricelist/create', {
+    httpClient.post(settings.host.url + '/pricelist/create', {
         authToken: session.authToken,
         gameId   : options.gameId,
         debug    : options.debug || 'Integration Test: Create pricelist'
       },
       session,
-      (err, resp) => {
-        assert.equal(resp.statusCode, _.get(options, 'expectedStatusCode', 200));
-        callback(err, resp.body);
+      (error, response) => {
+        if (error) {
+          return callback(error);
+        }
+        assert.equal(response.status, _.get(options, 'expectedStatusCode', 200));
+        callback(null, response.data);
       });
   },
   get     : function (session, options, callback) {

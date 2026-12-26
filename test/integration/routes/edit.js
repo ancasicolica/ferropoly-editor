@@ -4,7 +4,7 @@
  */
 
 
-const needle   = require('needle');
+const httpClient = require('../fixtures/httpClient');
 const _        = require('lodash');
 const assert   = require('assert');
 const moment   = require('moment');
@@ -13,21 +13,24 @@ const settings = require('../fixtures/settings');
 /**
  * Performs a standard check on the return value
  * @param options
- * @param resp
+ * @param response
  * @param callback
  * @returns {*}
  */
-function statusCodeCheck(options, resp, callback) {
+function statusCodeCheck(options, response, callback) {
+  if (!response) {
+    return callback(new Error('No response received'));
+  }
   let statusCodeOk = false;
   options.statusCodes.forEach(s => {
-    if (s === resp.statusCode) {
+    if (s === response.status) {
       statusCodeOk = true;
     }
   });
   if (!statusCodeOk) {
-    return callback(new Error('Status Code not allowed, was ' + resp.statusCode));
+    return callback(new Error('Status Code not allowed, was ' + response.status));
   }
-  callback(null, resp.body);
+  callback(null, response.data);
 }
 
 module.exports = {
@@ -39,8 +42,11 @@ module.exports = {
    * @returns {*}
    */
   getPage                : function (session, options, callback) {
-    needle.get(`${settings.host.url}/gameplay/edit/${options.gameId}`, session, (err, resp) => {
-      statusCodeCheck(options, resp, callback);
+    httpClient.get(`${settings.host.url}/gameplay/edit/${options.gameId}`, session, (error, response) => {
+      if (error) {
+        return callback(error);
+      }
+      statusCodeCheck(options, response, callback);
     });
   },
   /**
@@ -51,10 +57,13 @@ module.exports = {
    * @returns {*}
    */
   load                   : function (session, options, callback) {
-    needle.get(`${settings.host.url}/gameplay/load/${options.gameId}`, _.assign(session, {
+    httpClient.get(`${settings.host.url}/gameplay/load/${options.gameId}`, Object.assign({}, session, {
       authToken: _.get(session, 'authToken', '123')
-    }), (err, resp) => {
-      statusCodeCheck(options, resp, callback);
+    }), (error, response) => {
+      if (error) {
+        return callback(error);
+      }
+      statusCodeCheck(options, response, callback);
     });
   },
   /**
@@ -65,14 +74,17 @@ module.exports = {
    * @param callback
    */
   save                   : function (session, options, gameplay, callback) {
-    needle.post(`${settings.host.url}/gameplay/save/${options.gameId}`,
+    httpClient.post(`${settings.host.url}/gameplay/save/${options.gameId}`,
       {
         authToken: session.authToken,
         gameplay
       },
       {cookies: session.cookies, json: true},
-      (err, resp) => {
-        statusCodeCheck(options, resp, callback);
+      (error, response) => {
+        if (error) {
+          return callback(error);
+        }
+        statusCodeCheck(options, response, callback);
       });
   },
   /**
@@ -83,14 +95,17 @@ module.exports = {
    * @param callback
    */
   saveProperty           : function (session, options, property, callback) {
-    needle.post(`${settings.host.url}/gameplay/saveProperty/${options.gameId}`,
+    httpClient.post(`${settings.host.url}/gameplay/saveProperty/${options.gameId}`,
       {
         authToken: session.authToken,
         property
       },
       {cookies: session.cookies, json: true},
-      (err, resp) => {
-        statusCodeCheck(options, resp, callback);
+      (error, response) => {
+        if (error) {
+          return callback(error);
+        }
+        statusCodeCheck(options, response, callback);
       });
   },
   /**
@@ -100,13 +115,16 @@ module.exports = {
    * @param callback
    */
   dataChanged            : function (session, options, callback) {
-    needle.post(`${settings.host.url}/gameplay/dataChanged/${options.gameId}`,
+    httpClient.post(`${settings.host.url}/gameplay/dataChanged/${options.gameId}`,
       {
         authToken: session.authToken
       },
       {cookies: session.cookies, json: true},
-      (err, resp) => {
-        statusCodeCheck(options, resp, callback);
+      (error, response) => {
+        if (error) {
+          return callback(error);
+        }
+        statusCodeCheck(options, response, callback);
       });
   },
   /**
@@ -116,14 +134,17 @@ module.exports = {
    * @param callback
    */
   savePositionInPricelist: function (session, options, properties, callback) {
-    needle.post(`${settings.host.url}/gameplay/dataChanged/${options.gameId}`,
+    httpClient.post(`${settings.host.url}/gameplay/dataChanged/${options.gameId}`,
       {
         authToken: session.authToken,
         properties
       },
       {cookies: session.cookies, json: true},
-      (err, resp) => {
-        statusCodeCheck(options, resp, callback);
+      (error, response) => {
+        if (error) {
+          return callback(error);
+        }
+        statusCodeCheck(options, response, callback);
       });
   }
 };

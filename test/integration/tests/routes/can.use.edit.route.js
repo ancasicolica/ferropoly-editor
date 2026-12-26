@@ -4,7 +4,6 @@
  */
 
 const expect              = require('expect.js');
-const needle              = require('needle');
 const settings            = require('../../fixtures/settings');
 const login               = require('../../routes/login');
 const logout              = require('../../routes/logout');

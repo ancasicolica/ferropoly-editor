@@ -3,7 +3,6 @@
  * Created by christian on 23.02.17.
  */
 
-const needle   = require('needle');
 const _        = require('lodash');
 const assert   = require('assert');
 const login    = require('../routes/login');

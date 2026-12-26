@@ -3,7 +3,7 @@
  * Created by christian on 23.02.17.
  */
 
-const needle   = require('needle');
+const httpClient = require('../fixtures/httpClient');
 const _        = require('lodash');
 const assert   = require('assert');
 const moment   = require('moment');
@@ -21,14 +21,17 @@ module.exports = {
       callback = options;
       options  = {};
     }
-    needle.get(settings.host.url + '/gameplay/mygames', session, (err, resp) => {
-      assert.equal(resp.statusCode, _.get(options, 'expectedStatusCode', 200));
-      callback(err, resp.body);
+    httpClient.get(settings.host.url + '/gameplay/mygames', session, (error, response) => {
+      if (error) {
+        return callback(error);
+      }
+      assert.equal(response.status, _.get(options, 'expectedStatusCode', 200));
+      callback(null, response.data);
     });
   },
 
   createNew: function (session, options, callback) {
-    needle.post(settings.host.url + '/gameplay/createnew', {
+    httpClient.post(settings.host.url + '/gameplay/createnew', {
       authToken: _.get(session, 'authToken', undefined),
       map      : _.get(options, 'map', 'sbb'),
       gamename : _.get(options, 'gamename', 'integration-test'),
@@ -36,9 +39,12 @@ module.exports = {
       random   : _.get(options, 'random', 80),
       gameId   : _.get(options, 'gameId', undefined),
       debug    : options.debug || 'Integration Test: creating new Game'
-    }, session, (err, resp) => {
-      assert.equal(resp.statusCode, _.get(options, 'expectedStatusCode', 200));
-      callback(err, resp.body);
+    }, session, (error, response) => {
+      if (error) {
+        return callback(error);
+      }
+      assert.equal(response.status, _.get(options, 'expectedStatusCode', 200));
+      callback(null, response.data);
     });
   },
 
@@ -50,15 +56,18 @@ module.exports = {
    */
   finalize: function (session, options, callback) {
     console.log('finalize game...');
-    needle.post(settings.host.url + '/gameplay/finalize', {
+    httpClient.post(settings.host.url + '/gameplay/finalize', {
         authToken: session.authToken,
         gameId   : options.gameId,
         debug    : options.debug || 'Integration Test: Finalizing Game'
       },
       session,
-      (err, resp) => {
-        assert.equal(resp.statusCode, _.get(options, 'expectedStatusCode', 200));
-        callback(err, resp.body);
+      (error, response) => {
+        if (error) {
+          return callback(error);
+        }
+        assert.equal(response.status, _.get(options, 'expectedStatusCode', 200));
+        callback(null, response.data);
       });
   },
 
@@ -70,15 +79,18 @@ module.exports = {
    */
   checkId: function (session, options, callback) {
     console.log('check gameId...');
-    needle.post(settings.host.url + '/gameplay/checkid', {
+    httpClient.post(settings.host.url + '/gameplay/checkid', {
         authToken: _.get(session, 'authToken', undefined),
         gameId   : options.gameId,
         debug    : options.debug || 'Integration Test: Check Game-ID'
       },
       session,
-      (err, resp) => {
-        assert.equal(resp.statusCode, _.get(options, 'expectedStatusCode', 200));
-        callback(err, resp.body);
+      (error, response) => {
+        if (error) {
+          return callback(error);
+        }
+        assert.equal(response.status, _.get(options, 'expectedStatusCode', 200));
+        callback(null, response.data);
       });
   },
 
@@ -91,15 +103,15 @@ module.exports = {
   delete: function (session, options, callback) {
     let gameId = _.get(options, 'gameId', 'none');
     console.log('Deleting game: ' + gameId);
-    needle.delete(settings.host.url + '/gameplay/' + gameId,
+    httpClient.delete(settings.host.url + '/gameplay/' + gameId,
       null,
       session,
-      (err, resp) => {
-        if (err) {
-          return callback(err);
+      (error, response) => {
+        if (error) {
+          return callback(error);
         }
-        assert.equal(resp.statusCode, _.get(options, 'expectedStatusCode', 200));
-        callback(err);
+        assert.equal(response.status, _.get(options, 'expectedStatusCode', 200));
+        callback(null);
       });
   }
 };

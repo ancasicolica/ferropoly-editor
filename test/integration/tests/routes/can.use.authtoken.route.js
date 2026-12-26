@@ -3,7 +3,7 @@
  * Created by christian on 27.02.17.
  */
 const expect              = require('expect.js');
-const needle              = require('needle');
+const httpClient          = require('../../fixtures/httpClient');
 const settings            = require('../../fixtures/settings');
 const logout              = require('../../routes/logout');
 const createFinalizedGame = require('../../sequences/createFinalizedGame');
@@ -23,38 +23,47 @@ describe('/authtoken route test', () => {
   });
 
   it('should refuse the token without login', done => {
-    needle.get(settings.host.url + '/authtoken', {}, (err, resp) => {
+    httpClient.get(settings.host.url + '/authtoken', {}, (err, response) => {
+      if (err) {
+        return done(err);
+      }
       // Not logged in -> forward to login page
-      switch (resp.statusCode) {
+      switch (response.status) {
         case 302:
         case 401:
           break;
 
         default:
-          expect().fail('Invalid status code: ' + resp.statusCode);
+          expect().fail('Invalid status code: ' + response.status);
       }
-      done(err);
+      done();
     });
   });
 
   it('should return a valid authtoken', done => {
     // Login
-    needle.post(settings.host.url + '/login',
+    httpClient.post(settings.host.url + '/login',
       {
         username: _.get(settings, 'login.user', 'team16@ferropoly.ch'),
         password: _.get(settings, 'login.password', '12345678')
       },
-      function (err, resp) {
-        expect(resp.statusCode, 302).to.be(302);
-        expect(resp.headers.location).not.to.be('/login');
+      function (err, response) {
+        if (err) {
+          return done(err);
+        }
+        expect(response.status).to.be(200);
+        expect(response.headers.location).not.to.be('/login');
 
-        let cookies = _.get(resp, 'cookies', {});
+        let cookies = response.cookies;
 
         // Get the authToken
-        needle.get(settings.host.url + '/authtoken', {cookies: cookies}, (err, resp) => {
-          expect(resp.body.authToken.length).to.be(36);
+        httpClient.get(settings.host.url + '/authtoken', {cookies: cookies}, (tokenError, tokenResponse) => {
+          if (tokenError) {
+            return done(tokenError);
+          }
+          expect(tokenResponse.data.authToken.length).to.be(36);
 
-          done(err);
+          done();
         });
       });
   });

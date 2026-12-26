@@ -3,7 +3,7 @@
  * Created by christian on 24.02.17.
  */
 const expect              = require('expect.js');
-const needle              = require('needle');
+const httpClient          = require('../../fixtures/httpClient');
 const settings            = require('../../fixtures/settings');
 const logout              = require('../../routes/logout');
 const createFinalizedGame = require('../../sequences/createFinalizedGame');
@@ -46,9 +46,12 @@ describe('/admins route test', function () {
   });
   describe('Loading the HTML page', () => {
     it('should not work without being logged in', done => {
-      needle.get(settings.host.url + `/admins/edit/${gameId}`, {}, (err, resp) => {
-        expect(resp.statusCode).to.be(401);
-        done(err);
+      httpClient.get(settings.host.url + `/admins/edit/${gameId}`, {}, (err, response) => {
+        if (err) {
+          return done(err);
+        }
+        expect(response.status).to.be(401);
+        done();
       });
     });
 
@@ -57,9 +60,12 @@ describe('/admins route test', function () {
         if (err) {
           return done(err);
         }
-        needle.get(settings.host.url + `/admins/edit/${gameId}`, {cookies: session.cookies}, (err, resp) => {
-          expect(resp.statusCode).to.be(200);
-          done(err);
+        httpClient.get(settings.host.url + `/admins/edit/${gameId}`, {cookies: session.cookies}, (err, response) => {
+          if (err) {
+            return done(err);
+          }
+          expect(response.status).to.be(200);
+          done();
         });
       });
     });

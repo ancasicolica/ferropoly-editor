@@ -3,7 +3,7 @@
  * Created by christian on 2.8.17.
  */
 
-const needle   = require('needle');
+const httpClient = require('../fixtures/httpClient');
 const settings = require('../fixtures/settings');
 const _        = require('lodash');
 
@@ -16,20 +16,24 @@ module.exports = function (options, callback) {
   else {
     debugText = options.debug || 'Integration Test Start'
   }
-  needle.post(settings.host.url + '/debug',
+  httpClient.post(settings.host.url + '/debug',
     {
       key  : settings.debug.key,
       debug: debugText
     },
-    function (err, resp) {
-      if (err) {
-        console.error(err);
+    function (error, response) {
+      if (error) {
+        console.error(error);
+        if (callback) {
+          return callback(error);
+        }
+        return;
       }
-      if (resp.statusCode !== 400) {
-        console.log('debug route returned status ' + resp.statusCode);
+      if (response.status !== 400) {
+        console.log('debug route returned status ' + response.status);
       }
       if (callback) {
-        return callback(err);
+        return callback(null);
       }
     });
 };
